@@ -40,16 +40,16 @@ class ClipboardController extends GetxController {
     final baseSlots = TacticalFormations.formations[formationKey] ?? [];
     const mockPlayers = [
       ('Marcos', '1'),
-      ('Thiago', '3'),
-      ('Felipe', '5'),
+      ('Thiago', '2'),
+      ('Felipe', '3'),
       ('Rodrigo', '4'),
-      ('Enzo', '8'),
-      ('Lucas', '10'),
-      ('Gabriel', '9'),
-      ('Pedro', '7'),
+      ('Enzo', '6'),
+      ('Lucas', '5'),
+      ('Gabriel', '10'),
+      ('Pedro', '8'),
       ('Rafael', '11'),
-      ('Bruno', '2'),
-      ('Caio', '6'),
+      ('Bruno', '9'),
+      ('Caio', '7'),
     ];
 
     activeSlots.assignAll([
