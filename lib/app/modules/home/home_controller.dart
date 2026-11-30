@@ -1,7 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:futzera_app/app/core/services/auth_services.dart';
+import 'package:futzera_app/app/modules/athlete/athlete_bindings.dart';
 import 'package:futzera_app/app/modules/athlete/athlete_page.dart';
+import 'package:futzera_app/app/modules/clipboard/clipboard_bindings.dart';
 import 'package:futzera_app/app/modules/clipboard/clipboard_page.dart';
+import 'package:futzera_app/app/modules/club/club_bindings.dart';
 import 'package:futzera_app/app/modules/club/club_page.dart';
 import 'package:futzera_app/app/modules/match/match_bindings.dart';
 import 'package:futzera_app/app/modules/match/match_page.dart';
@@ -42,7 +45,7 @@ class HomeController extends GetxController {
       return GetPageRoute(
         settings: settings,
         page: () => const AthletePage(),
-       binding:MatchBindings(),
+       binding:AthleteBindings(),
        transition: Transition.fadeIn,
       );
     }
@@ -51,7 +54,7 @@ class HomeController extends GetxController {
       return GetPageRoute(
         settings: settings,
         page: () => const ClubPage(),
-       binding:MatchBindings(),
+       binding:ClubBindings(),
        transition: Transition.fadeIn,
       );
     }
@@ -60,7 +63,7 @@ class HomeController extends GetxController {
       return GetPageRoute(
         settings: settings,
         page: () => const ClipboardPage(),
-       binding:MatchBindings(),
+       binding: ClipboardBindings(),
        transition: Transition.fadeIn,
       );
     }
