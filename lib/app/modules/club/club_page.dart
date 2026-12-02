@@ -84,49 +84,60 @@ class ClubPage extends GetView<ClubController> {
               size: 12,
               color: AppColors.gold,
             ),
+            SizedBox(height: AppSpacing.xs),
             ContainerDefaut(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center ,
-                children: [
-                  Row(
+            child: Column(
+             crossAxisAlignment:  CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                   Padding(
+                     padding: const EdgeInsets.all(8.0),
+                    
+                     child: Icon(Icons.abc),
+                   ),
+                   Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                     Padding(
-                       padding: const EdgeInsets.all(8.0),
+                      Text('Trovão Azul F.C'),
+                       
                       
-                       child: Icon(Icons.abc),
-                     ),
-                     Column(
-                      children: [
-                        Text('Trovão Azul F.C'),
-                        Row(
-                          children: [
-                            Icon(Icons.ac_unit_rounded),
-                            Text('quinta-feira'),
-                            Text('21:00'),
-                            Text('Arena Morumbi'),
-                          ],
-                        ),
-                        Row(
-                          children: [
-                            Text('Taxa de quadra: 50% / 50% (RS 100 por time)'),
-                          ],
-                        )
-                      ],
-                     ),
-                     Text('OVR 79'),
+                      Row(
+                        children: [
+                          Icon(Icons.ac_unit_rounded),
+                          Text('quinta-feira'),
+                          Text('21:00'),
+                          Text('Arena Morumbi'),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Text('Taxa de quadra: 50% / 50% (RS 100 por time)'),
+                        ],
+                      )
                     ],
-                  ),
-            
-                  Row(
-                    children: [
-                      PrimaryButton(widgetfinaly: Text('Recusar')),
-                      PrimaryButton(widgetfinaly: Text('Horário')),
-                      PrimaryButton(widgetfinaly: Text("Aceitar")),
-                    ],
-                  )
-                ],
-              ),
+                   ),
+                   Column(
+                   
+                     children: [
+                       Text('OVR 79'),
+                     ],
+                   ),
+                  ],
+                ),
+                        
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    PrimaryButton(widgetfinaly: Text('Recusar')),
+                    PrimaryButton(widgetfinaly: Text('Horário')),
+                    PrimaryButton(widgetfinaly: Text("Aceitar")),
+                  ],
+                )
+              ],
             ),
+                          ),
           ],
         ),
       ),

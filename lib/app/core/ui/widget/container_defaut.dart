@@ -24,6 +24,7 @@ class ContainerDefaut extends StatelessWidget {
       ),
       child: Stack(
         children: [
+          child,
           Positioned(
             top: 0,
             left: 70,
@@ -42,7 +43,6 @@ class ContainerDefaut extends StatelessWidget {
             ),
           ),
           Padding(padding: const EdgeInsets.all(AppSpacing.md)),
-          child
         ],
       ),
     );
