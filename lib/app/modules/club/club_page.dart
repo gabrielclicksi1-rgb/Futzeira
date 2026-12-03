@@ -1,43 +1,135 @@
 import 'package:futzera_app/app/core/ui/app_colors.dart';
 import 'package:futzera_app/app/core/ui/app_spacing.dart';
 import 'package:futzera_app/app/core/ui/widget/club_status.dart';
+import 'package:futzera_app/app/core/ui/widget/container_defaut.dart';
+import 'package:futzera_app/app/core/ui/widget/field_label.dart';
 import 'package:futzera_app/app/core/ui/widget/home_header.dart';
+import 'package:futzera_app/app/core/ui/widget/primary_button.dart';
 import 'package:futzera_app/app/modules/club/club_controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
-
 class ClubPage extends GetView<ClubController> {
-  
   const ClubPage({super.key});
 
-    
-    
-
-    @override
-    Widget build(BuildContext context) {
-        return Scaffold(
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
       backgroundColor: AppColors.background,
-      body:SafeArea(
-          bottom: false,
-          child: Column(
-            children: [
-              HomeHeader(
-                topName: 'Club',
-                playerName: 'User Name',
-                level: 14,
-                rating: 84,
-                onProfileTap: () {
-                  // TODO: navegar para a página de perfil.
-                },
+      body: SafeArea(
+        bottom: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            HomeHeader(
+              topName: 'Club',
+              playerName: 'User Name',
+              level: 14,
+              rating: 84,
+              onProfileTap: () {
+                // TODO: navegar para a página de perfil.
+              },
+            ),
+            SizedBox(height: AppSpacing.md),
+            ActiveClubCard(
+              badgeUrl: 'badgeUrl',
+              clubName: 'Vila Souza',
+              divisionInfo: 'divisionInfo',
+              overall: 100,
+              wins: 100,
+              draws: 0,
+              losses: 0,
+              winRate: 100,
+            ),
+            SizedBox(height: AppSpacing.md),
+            PrimaryButton(
+              widgetfinaly: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.social_distance_sharp,
+                    color: AppColors.onPrimaryContainer,
+                  ),
+                  Column(
+                    children: [
+                      Text(
+                        'DESAFIAR OUTRO TIME',
+                        style: TextStyle(
+                          color: AppColors.onPrimaryContainer,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      SizedBox(height: 3),
+                      Text(
+                        'Proposta com local, data e racha de quadra',
+                        style: TextStyle(color: AppColors.onPrimaryContainer),
+                      ),
+                    ],
+                  ),
+
+                  Icon(
+                    Icons.arrow_forward,
+                    color: AppColors.onPrimaryContainer,
+                  ),
+                ],
               ),
-              SizedBox(height: AppSpacing.md,),
-              ActiveClubCard(badgeUrl: 'badgeUrl', clubName: 'Vila Souza', divisionInfo: 'divisionInfo', overall: 100, wins: 100, draws: 0, losses: 0, winRate: 100),
-            ],
-          ),
+            ),
+            SizedBox(height: AppSpacing.md),
+            FieldLabel(
+              title: 'DESAFIOS RECEBIDOS',
+              colorTrailing: AppColors.goldContainer, 
+              trailing: '1 PENDENTE',
+              icon: Icons.notifications_active,
+              size: 12,
+              color: AppColors.gold,
+            ),
+            ContainerDefaut(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center ,
+                children: [
+                  Row(
+                    children: [
+                     Padding(
+                       padding: const EdgeInsets.all(8.0),
+                      
+                       child: Icon(Icons.abc),
+                     ),
+                     Column(
+                      children: [
+                        Text('Trovão Azul F.C'),
+                        Row(
+                          children: [
+                            Icon(Icons.ac_unit_rounded),
+                            Text('quinta-feira'),
+                            Text('21:00'),
+                            Text('Arena Morumbi'),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            Text('Taxa de quadra: 50% / 50% (RS 100 por time)'),
+                          ],
+                        )
+                      ],
+                     ),
+                     Text('OVR 79'),
+                    ],
+                  ),
+            
+                  Row(
+                    children: [
+                      PrimaryButton(widgetfinaly: Text('Recusar')),
+                      PrimaryButton(widgetfinaly: Text('Horário')),
+                      PrimaryButton(widgetfinaly: Text("Aceitar")),
+                    ],
+                  )
+                ],
+              ),
+            ),
+          ],
         ),
-      );
-    } 
+      ),
+    );
+  }
 }
-
-
