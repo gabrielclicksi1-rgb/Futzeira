@@ -8,6 +8,7 @@ import 'package:futzera_app/app/core/ui/widget/primary_button.dart';
 import 'package:futzera_app/app/modules/club/club_controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class ClubPage extends GetView<ClubController> {
   const ClubPage({super.key});
@@ -78,7 +79,7 @@ class ClubPage extends GetView<ClubController> {
             SizedBox(height: AppSpacing.md),
             FieldLabel(
               title: 'DESAFIOS RECEBIDOS',
-              colorTrailing: AppColors.goldContainer, 
+              colorTrailing: AppColors.goldContainer,
               trailing: '1 PENDENTE',
               icon: Icons.notifications_active,
               size: 12,
@@ -86,58 +87,122 @@ class ClubPage extends GetView<ClubController> {
             ),
             SizedBox(height: AppSpacing.xs),
             ContainerDefaut(
-            child: Column(
-             crossAxisAlignment:  CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                   Padding(
-                     padding: const EdgeInsets.all(8.0),
-                    
-                     child: Icon(Icons.abc),
-                   ),
-                   Column(
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(18.0),
+                  child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Trovão Azul F.C'),
-                       
-                      
                       Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.ac_unit_rounded),
-                          Text('quinta-feira'),
-                          Text('21:00'),
-                          Text('Arena Morumbi'),
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+
+                            child: Icon(Icons.abc),
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('Trovão Azul F.C', style: GoogleFonts.montserrat(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 20,
+                                    letterSpacing: 0.8,
+                                    color: AppColors.inverseSurface,
+                                  ),),
+
+                              Row(
+                                children: [
+                                  Icon(Icons.ac_unit_rounded),
+                                  Text('quinta-feira'),
+                                  Text('21:00'),
+                                  Text('Arena Morumbi'),
+                                ],
+                              ),
+                              Row(
+                                children: [
+                                  Text(
+                                    'Taxa de quadra: 50% / 50% (RS 100 por time)',
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                          Column(children: [Text('OVR 79')]),
                         ],
                       ),
-                      Row(
-                        children: [
-                          Text('Taxa de quadra: 50% / 50% (RS 100 por time)'),
-                        ],
-                      )
+
+                      Padding(
+                        padding: const EdgeInsets.only(top: 15),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            PrimaryButton(
+                              height: 45,
+                              width: 120,
+                              shadowColor: AppColors.surface,
+                              gradientColor: [
+                                AppColors.surfaceBright,
+                                AppColors.surfaceBright,
+                              ],
+                              widgetfinaly: Center(
+                                child: Text(
+                                  'Recusar',
+                                  style:GoogleFonts.montserrat(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 16,
+                                    letterSpacing: 0.8,
+                                    color: AppColors.foregroundMuted,
+                                  ) ,
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: AppSpacing.xs),
+
+                            PrimaryButton(
+                              height: 45,
+                              width: 120,
+                              shadowColor: AppColors.surface,
+                              gradientColor: [
+                                AppColors.surfaceBright,
+                                AppColors.surfaceBright,
+                              ],
+                              widgetfinaly: Center(
+                                child: Text(
+                                  'Horário',
+                                  style: GoogleFonts.montserrat(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 16,
+                                    letterSpacing: 0.8,
+                                    color: AppColors.cyan,
+                                  ) ,
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: AppSpacing.xs),
+                            PrimaryButton(
+                              height: 45,
+                              width: 120,
+                              widgetfinaly: Center(
+                                child: Text(
+                                  "Aceitar",
+                                  style: GoogleFonts.montserrat(
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: 16,
+                                    letterSpacing: 0.8,
+                                    color: AppColors.onPrimaryContainer,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ],
-                   ),
-                   Column(
-                   
-                     children: [
-                       Text('OVR 79'),
-                     ],
-                   ),
-                  ],
+                  ),
                 ),
-                        
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    PrimaryButton(widgetfinaly: Text('Recusar')),
-                    PrimaryButton(widgetfinaly: Text('Horário')),
-                    PrimaryButton(widgetfinaly: Text("Aceitar")),
-                  ],
-                )
-              ],
+              ),
             ),
-                          ),
           ],
         ),
       ),

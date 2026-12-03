@@ -4,47 +4,50 @@ import 'package:futzera_app/app/core/ui/app_spacing.dart';
 
 class PrimaryButton extends StatelessWidget {
   final Widget widgetfinaly;
-  final String? randomTextloading;
-  final bool? isLoading;
   final VoidCallback? onPressed;
+  final List<Color> gradientColor;
+  final Color shadowColor;
+  final double? width;
+  final double? height;
   const PrimaryButton({
     super.key,
-     this.isLoading,
-     this.onPressed,
-    this.randomTextloading = 'AQUECENDO...',
-      required this.widgetfinaly});
+    this.height,
+    this.width,
+    this.onPressed,
+    required this.widgetfinaly,
+    this.gradientColor = const [AppColors.primary, AppColors.primaryStrong],
+    this.shadowColor =  const Color.fromARGB(39, 0, 230, 119),
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
+    return SizedBox(
+      width:  width,
+      height: height,
       child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [LoginColors.primary, LoginColors.primaryStrong],
+        decoration: BoxDecoration(
+          gradient: LinearGradient(colors: gradientColor),
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+          boxShadow: [
+            BoxShadow(
+              color: shadowColor,
+              blurRadius: 18,
+              offset: const Offset(0, 6),
             ),
-            borderRadius: BorderRadius.circular(AppRadius.sm),
-            boxShadow: [
-              BoxShadow(
-                color: LoginColors.primaryStrong.withValues(alpha: 0.20),
-                blurRadius: 18,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: widgetfinaly
+          ],
         ),
+        child: widgetfinaly,
+      ),
     );
-    
   }
 }
 
 class PrimaryButtonTextStyle extends TextStyle {
   const PrimaryButtonTextStyle()
-      : super(
-          color: LoginColors.onPrimary,
-          fontSize: 13,
-          fontWeight: FontWeight.w800,
-          letterSpacing: 0.8,
-        );
+    : super(
+        color: LoginColors.onPrimary,
+        fontSize: 13,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 0.8,
+      );
 }
