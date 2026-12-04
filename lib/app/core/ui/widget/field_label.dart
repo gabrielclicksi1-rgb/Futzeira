@@ -8,7 +8,7 @@ class FieldLabel extends StatelessWidget {
     required this.title,
     this.trailing,
     this.icon,
-    this.size,
+    this.sizeIcon,
     this.color,
     this.colorTrailing = LoginColors.cyan,
    
@@ -16,7 +16,7 @@ class FieldLabel extends StatelessWidget {
   final String title;
   final String? trailing;
   final IconData? icon;
-  final double? size;
+  final double? sizeIcon;
   final Color? color;
   final Color? colorTrailing;
   @override
@@ -26,7 +26,7 @@ class FieldLabel extends StatelessWidget {
       children: [
         Row(
           children: [
-            Icon(icon, size: size, color: color),
+            Icon(icon, size: sizeIcon, color: color),
             SizedBox(width: 5),
             Text(title, style: labelStyle(color: LoginColors.muted)),
           ],

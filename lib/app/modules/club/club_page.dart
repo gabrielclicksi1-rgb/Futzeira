@@ -44,36 +44,40 @@ class ClubPage extends GetView<ClubController> {
             ),
             SizedBox(height: AppSpacing.md),
             PrimaryButton(
-              widgetfinaly: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.social_distance_sharp,
-                    color: AppColors.onPrimaryContainer,
-                  ),
-                  Column(
-                    children: [
-                      Text(
-                        'DESAFIAR OUTRO TIME',
-                        style: TextStyle(
-                          color: AppColors.onPrimaryContainer,
-                          fontSize: 20,
-                          fontWeight: FontWeight.w900,
+              widgetfinaly: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.social_distance_sharp,
+                      color: AppColors.onPrimaryContainer,
+                    ),
+                    Column(
+                      children: [
+                        Text(
+                          'DESAFIAR OUTRO TIME',
+                          style: GoogleFonts.montserrat(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 16,
+                            letterSpacing: 0.8,
+                            color: AppColors.onPrimaryContainer,
+                          ),
                         ),
-                      ),
-                      SizedBox(height: 3),
-                      Text(
-                        'Proposta com local, data e racha de quadra',
-                        style: TextStyle(color: AppColors.onPrimaryContainer),
-                      ),
-                    ],
-                  ),
-
-                  Icon(
-                    Icons.arrow_forward,
-                    color: AppColors.onPrimaryContainer,
-                  ),
-                ],
+                        SizedBox(height: 3),
+                        Text(
+                          'Proposta com local, data e racha de quadra',
+                          style: TextStyle(color: AppColors.onPrimaryContainer),
+                        ),
+                      ],
+                    ),
+                            
+                    Icon(
+                      Icons.arrow_forward,
+                      color: AppColors.onPrimaryContainer,
+                    ),
+                  ],
+                ),
               ),
             ),
             SizedBox(height: AppSpacing.md),
@@ -82,7 +86,7 @@ class ClubPage extends GetView<ClubController> {
               colorTrailing: AppColors.goldContainer,
               trailing: '1 PENDENTE',
               icon: Icons.notifications_active,
-              size: 12,
+              sizeIcon: 25,
               color: AppColors.gold,
             ),
             SizedBox(height: AppSpacing.xs),
@@ -104,18 +108,30 @@ class ClubPage extends GetView<ClubController> {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('Trovão Azul F.C', style: GoogleFonts.montserrat(
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 20,
-                                    letterSpacing: 0.8,
-                                    color: AppColors.inverseSurface,
-                                  ),),
+                              Text(
+                                'Trovão Azul F.C',
+                                style: GoogleFonts.montserrat(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 20,
+                                  letterSpacing: 0.8,
+                                  color: AppColors.inverseSurface,
+                                ),
+                              ),
 
                               Row(
                                 children: [
-                                  Icon(Icons.ac_unit_rounded),
-                                  Text('quinta-feira'),
-                                  Text('21:00'),
+                                  Padding(
+                                    padding: const EdgeInsets.only(right: 3),
+                                    child: Icon(Icons.ac_unit_rounded),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(right: 3),
+                                    child: Text('Quinta-feira'),
+                                  ),
+                                  Padding(
+                                    padding: const  EdgeInsets.only(right: 3),
+                                    child: Text('21:00'),
+                                  ),
                                   Text('Arena Morumbi'),
                                 ],
                               ),
@@ -148,12 +164,12 @@ class ClubPage extends GetView<ClubController> {
                               widgetfinaly: Center(
                                 child: Text(
                                   'Recusar',
-                                  style:GoogleFonts.montserrat(
+                                  style: GoogleFonts.montserrat(
                                     fontWeight: FontWeight.w700,
                                     fontSize: 16,
                                     letterSpacing: 0.8,
                                     color: AppColors.foregroundMuted,
-                                  ) ,
+                                  ),
                                 ),
                               ),
                             ),
@@ -175,7 +191,7 @@ class ClubPage extends GetView<ClubController> {
                                     fontSize: 16,
                                     letterSpacing: 0.8,
                                     color: AppColors.cyan,
-                                  ) ,
+                                  ),
                                 ),
                               ),
                             ),
