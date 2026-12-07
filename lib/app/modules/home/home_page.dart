@@ -1,7 +1,6 @@
 import 'package:futzera_app/app/modules/home/home_controller.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 class HomePage extends GetView<HomeController> {
   const HomePage({super.key});

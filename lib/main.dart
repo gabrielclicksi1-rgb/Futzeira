@@ -6,6 +6,7 @@ import 'package:futzera_app/app/routes/splash_routers.dart';
 import 'package:get/get.dart';
 import 'package:futzera_app/app/core/ui/app_theme.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations;
 
 Future <void> main() async {
   await GetStorage.init();
@@ -19,6 +20,27 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
+
+
+          locale: const Locale('pt', 'BR'),
+
+  supportedLocales: const [
+    Locale('pt', 'BR'),
+    Locale('en', 'US'),
+  ],
+
+  localizationsDelegates: const [
+    GlobalMaterialLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+  ],
+
+
+
+
+
+
+
       initialBinding: ApplicationBinding(),
       theme: AppTheme.dark,
       getPages: [...SplashRouters.routes, ...AuthRouters.routes, ...HomeRouters.routers],

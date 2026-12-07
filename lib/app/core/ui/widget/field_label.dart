@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:futzera_app/app/core/ui/app_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -11,6 +11,8 @@ class FieldLabel extends StatelessWidget {
     this.sizeIcon,
     this.color,
     this.colorTrailing = LoginColors.cyan,
+    this.titleFontSize,
+    this.trailingFontSize,
    
   });
   final String title;
@@ -19,6 +21,8 @@ class FieldLabel extends StatelessWidget {
   final double? sizeIcon;
   final Color? color;
   final Color? colorTrailing;
+  final double? titleFontSize;
+  final double? trailingFontSize;
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -28,7 +32,7 @@ class FieldLabel extends StatelessWidget {
           children: [
             Icon(icon, size: sizeIcon, color: color),
             SizedBox(width: 5),
-            Text(title, style: labelStyle(color: LoginColors.muted)),
+            Text(title, style: labelStyle(color: LoginColors.muted, fontSize: titleFontSize ?? 15)),
           ],
         ),
         if (trailing != null)
@@ -36,7 +40,7 @@ class FieldLabel extends StatelessWidget {
             trailing!,
             style: GoogleFonts.inter(
               color: colorTrailing,
-              fontSize: 11,
+              fontSize: trailingFontSize ?? 12,
               fontWeight: FontWeight.w500,
             ),
           ),

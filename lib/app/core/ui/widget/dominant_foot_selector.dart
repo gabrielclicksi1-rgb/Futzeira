@@ -1,5 +1,5 @@
 // ignore: file_names
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:futzera_app/app/core/ui/app_colors.dart';
 import 'package:futzera_app/app/modules/auth/register/register_controller.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';

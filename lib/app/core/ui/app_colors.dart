@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:futzera_app/app/core/ui/app_spacing.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -83,7 +83,7 @@ TextStyle inputTextStyle({double letterSpacing = 0}) => GoogleFonts.inter(
   letterSpacing: letterSpacing,
 );
 
-InputDecoration inputDecoration({
+InputDecoration? inputDecoration({
   required String hint,
   IconData? icon,
   Widget? suffix,

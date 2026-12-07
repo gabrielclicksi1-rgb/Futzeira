@@ -7,7 +7,7 @@ import 'package:futzera_app/app/core/ui/widget/home_header.dart';
 import 'package:futzera_app/app/core/ui/widget/primary_button.dart';
 import 'package:futzera_app/app/modules/club/club_controller.dart';
 import 'package:get/get.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ClubPage extends GetView<ClubController> {
@@ -19,207 +19,398 @@ class ClubPage extends GetView<ClubController> {
       backgroundColor: AppColors.background,
       body: SafeArea(
         bottom: false,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            HomeHeader(
-              topName: 'Club',
-              playerName: 'User Name',
-              level: 14,
-              rating: 84,
-              onProfileTap: () {
-                // TODO: navegar para a página de perfil.
-              },
-            ),
-            SizedBox(height: AppSpacing.md),
-            ActiveClubCard(
-              badgeUrl: 'badgeUrl',
-              clubName: 'Vila Souza',
-              divisionInfo: 'divisionInfo',
-              overall: 100,
-              wins: 100,
-              draws: 0,
-              losses: 0,
-              winRate: 100,
-            ),
-            SizedBox(height: AppSpacing.md),
-            PrimaryButton(
-              widgetfinaly: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 20),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.social_distance_sharp,
-                      color: AppColors.onPrimaryContainer,
-                    ),
-                    Column(
-                      children: [
-                        Text(
-                          'DESAFIAR OUTRO TIME',
-                          style: GoogleFonts.montserrat(
-                            fontWeight: FontWeight.w800,
-                            fontSize: 16,
-                            letterSpacing: 0.8,
-                            color: AppColors.onPrimaryContainer,
-                          ),
-                        ),
-                        SizedBox(height: 3),
-                        Text(
-                          'Proposta com local, data e racha de quadra',
-                          style: TextStyle(color: AppColors.onPrimaryContainer),
-                        ),
-                      ],
-                    ),
-                            
-                    Icon(
-                      Icons.arrow_forward,
-                      color: AppColors.onPrimaryContainer,
-                    ),
-                  ],
-                ),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              HomeHeader(
+                topName: 'Club',
+                playerName: 'User Name',
+                level: 14,
+                rating: 84,
+                onProfileTap: () {
+                  // TODO: navegar para a página de perfil.
+                },
               ),
-            ),
-            SizedBox(height: AppSpacing.md),
-            FieldLabel(
-              title: 'DESAFIOS RECEBIDOS',
-              colorTrailing: AppColors.goldContainer,
-              trailing: '1 PENDENTE',
-              icon: Icons.notifications_active,
-              sizeIcon: 25,
-              color: AppColors.gold,
-            ),
-            SizedBox(height: AppSpacing.xs),
-            ContainerDefaut(
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(18.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-
-                            child: Icon(Icons.abc),
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Trovão Azul F.C',
-                                style: GoogleFonts.montserrat(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 20,
-                                  letterSpacing: 0.8,
-                                  color: AppColors.inverseSurface,
-                                ),
-                              ),
-
-                              Row(
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(right: 3),
-                                    child: Icon(Icons.ac_unit_rounded),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(right: 3),
-                                    child: Text('Quinta-feira'),
-                                  ),
-                                  Padding(
-                                    padding: const  EdgeInsets.only(right: 3),
-                                    child: Text('21:00'),
-                                  ),
-                                  Text('Arena Morumbi'),
-                                ],
-                              ),
-                              Row(
-                                children: [
-                                  Text(
-                                    'Taxa de quadra: 50% / 50% (RS 100 por time)',
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                          Column(children: [Text('OVR 79')]),
-                        ],
-                      ),
-
-                      Padding(
-                        padding: const EdgeInsets.only(top: 15),
+              Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: Column(
+                  children: [
+                    SizedBox(height: AppSpacing.md),
+                    ActiveClubCard(
+                      badgeUrl: 'badgeUrl',
+                      clubName: 'Vila Souza',
+                      divisionInfo: 'divisionInfo',
+                      overall: 100,
+                      wins: 100,
+                      draws: 0,
+                      losses: 0,
+                      winRate: 100,
+                    ),
+                    SizedBox(height: AppSpacing.md),
+                    PrimaryButton(
+                      widgetfinaly: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 20),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            PrimaryButton(
-                              height: 45,
-                              width: 120,
-                              shadowColor: AppColors.surface,
-                              gradientColor: [
-                                AppColors.surfaceBright,
-                                AppColors.surfaceBright,
-                              ],
-                              widgetfinaly: Center(
-                                child: Text(
-                                  'Recusar',
-                                  style: GoogleFonts.montserrat(
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 16,
-                                    letterSpacing: 0.8,
-                                    color: AppColors.foregroundMuted,
-                                  ),
-                                ),
-                              ),
+                            Icon(
+                              Icons.social_distance_sharp,
+                              color: AppColors.onPrimaryContainer,
                             ),
-                            SizedBox(width: AppSpacing.xs),
-
-                            PrimaryButton(
-                              height: 45,
-                              width: 120,
-                              shadowColor: AppColors.surface,
-                              gradientColor: [
-                                AppColors.surfaceBright,
-                                AppColors.surfaceBright,
-                              ],
-                              widgetfinaly: Center(
-                                child: Text(
-                                  'Horário',
+                            Column(
+                              children: [
+                                Text(
+                                  'DESAFIAR OUTRO TIME',
                                   style: GoogleFonts.montserrat(
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 16,
-                                    letterSpacing: 0.8,
-                                    color: AppColors.cyan,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            SizedBox(width: AppSpacing.xs),
-                            PrimaryButton(
-                              height: 45,
-                              width: 120,
-                              widgetfinaly: Center(
-                                child: Text(
-                                  "Aceitar",
-                                  style: GoogleFonts.montserrat(
-                                    fontWeight: FontWeight.w900,
+                                    fontWeight: FontWeight.w800,
                                     fontSize: 16,
                                     letterSpacing: 0.8,
                                     color: AppColors.onPrimaryContainer,
                                   ),
                                 ),
-                              ),
+                                SizedBox(height: 3),
+                                Text(
+                                  'Proposta com local, data e racha de quadra',
+                                  style: TextStyle(
+                                    color: AppColors.onPrimaryContainer,
+                                  ),
+                                ),
+                              ],
+                            ),
+
+                            Icon(
+                              Icons.arrow_forward,
+                              color: AppColors.onPrimaryContainer,
                             ),
                           ],
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                    SizedBox(height: AppSpacing.md),
+                    FieldLabel(
+                      title: 'DESAFIOS RECEBIDOS',
+                      colorTrailing: AppColors.goldContainer,
+                      trailing: '1 PENDENTE',
+                      icon: Icons.notifications_active,
+                      sizeIcon: 22,
+                      color: AppColors.gold,
+                    ),
+                    SizedBox(height: AppSpacing.xs),
+                    ContainerDefaut(
+                      child: Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(18.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  SizedBox(
+                                    width: 70,
+                                    height: 70,
+
+                                    child: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        color: AppColors.surfaceBright,
+                                        borderRadius: BorderRadius.circular(15),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: AppColors.background,
+                                            blurRadius: 18,
+                                            offset: const Offset(0, 6),
+                                          ),
+                                        ],
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Image.network(
+                                          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZsFH0fyBxlg9-LBwvTWxC4_INqszdFb4-PaUbM-jdJg&s=10',
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(width: AppSpacing.md),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Text(
+                                            'Trovão Azul F.C',
+                                            style: GoogleFonts.montserrat(
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 20,
+                                              letterSpacing: 0.8,
+                                              color: AppColors.inverseSurface,
+                                            ),
+                                          ),
+
+                                          SizedBox(width: AppSpacing.lg),
+
+                                          Text(
+                                            'OVR 79',
+                                            style: TextStyle(
+                                              color: AppColors.cyan,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+
+                                      Row(
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              right: 3,
+                                            ),
+                                            child: Icon(
+                                              Icons.edit_calendar_rounded,
+                                              color: AppColors.primary,
+                                              size: 14,
+                                            ),
+                                          ),
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              right: 3,
+                                            ),
+                                            child: Text('Quinta-feira'),
+                                          ),
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              right: 3,
+                                            ),
+                                            child: Text('21:00'),
+                                          ),
+                                          Text('Arena Morumbi'),
+                                        ],
+                                      ),
+                                      Row(
+                                        children: [
+                                          Text(
+                                            'Taxa de quadra: 50% / 50% (RS 100 por time)',
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+
+                              Padding(
+                                padding: const EdgeInsets.only(top: 15),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    PrimaryButton(
+                                      height: 45,
+                                      width: 120,
+                                      shadowColor: AppColors.background,
+                                      gradientColor: [
+                                        AppColors.surfaceBright,
+                                        AppColors.surfaceBright,
+                                      ],
+                                      widgetfinaly: Center(
+                                        child: Text(
+                                          'Recusar',
+                                          style: GoogleFonts.montserrat(
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 16,
+                                            letterSpacing: 0.8,
+                                            color: AppColors.foregroundMuted,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: AppSpacing.xs),
+
+                                    PrimaryButton(
+                                      height: 45,
+                                      width: 120,
+                                      shadowColor: AppColors.background,
+                                      gradientColor: [
+                                        AppColors.surfaceBright,
+                                        AppColors.surfaceBright,
+                                      ],
+                                      widgetfinaly: Center(
+                                        child: Text(
+                                          'Horário',
+                                          style: GoogleFonts.montserrat(
+                                            fontWeight: FontWeight.w700,
+                                            fontSize: 16,
+                                            letterSpacing: 0.8,
+                                            color: AppColors.cyan,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(width: AppSpacing.xs),
+                                    PrimaryButton(
+                                      height: 45,
+                                      width: 120,
+                                      shadowColor: AppColors.background,
+                                      widgetfinaly: Center(
+                                        child: Text(
+                                          "Aceitar",
+                                          style: GoogleFonts.montserrat(
+                                            fontWeight: FontWeight.w900,
+                                            fontSize: 16,
+                                            letterSpacing: 0.8,
+                                            color: AppColors.onPrimaryContainer,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    SizedBox(height: AppSpacing.lg),
+
+                    FieldLabel(
+                      title: 'SEUS TIMES CADASTRADOS',
+                      colorTrailing: AppColors.inverseSurface,
+                      trailing: '2 de 2 Gratuitos',
+                      icon: Icons.people_alt_rounded,
+                      sizeIcon: 22,
+                      color: AppColors.primaryContainer,
+                    ),
+                    SizedBox(height: AppSpacing.sm),
+                    ContainerDefaut(
+                      child: Center(
+                        child: Padding(
+                          padding: EdgeInsetsGeometry.all(8),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                children: [
+                                  SizedBox(
+                                    width: 40,
+                                    height: 40,
+
+                                    child: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        color: AppColors.background,
+                                        borderRadius: BorderRadius.circular(12),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: AppColors.background,
+                                            blurRadius: 18,
+                                            offset: const Offset(0, 6),
+                                          ),
+                                        ],
+                                      ),
+                                      child: Icon(
+                                        Icons.sports_soccer,
+                                        color: AppColors.primary,
+                                        size: 25,
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(width: AppSpacing.md),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text(
+                                            "NEXUS VOLT FC",
+                                            style: GoogleFonts.montserrat(
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 20,
+                                              letterSpacing: 0.8,
+                                              color: AppColors.inverseSurface,
+                                            ),
+                                          ),
+                                          SizedBox(width: AppSpacing.md),
+                                          SizedBox(
+                                            width: 50,
+                                            height: 20,
+                                            child: DecoratedBox(
+                                              decoration: BoxDecoration(
+                                                color: const Color.fromARGB(
+                                                  121,
+                                                  0,
+                                                  109,
+                                                  53,
+                                                ),
+                                                borderRadius:
+                                                    BorderRadius.circular(5),
+                                              ),
+                                              child: Center(
+                                                child: Text(
+                                                  'ATIVO',
+                                                  style: TextStyle(
+                                                    color:
+                                                        AppColors.primaryStrong,
+                                                    fontSize: 10,
+                                                    fontWeight: FontWeight.w800,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Row(
+                                        children: [
+                                          Text('Titular'),
+                                          SizedBox(width: AppSpacing.xs),
+                                          Text('18 Atletas'),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+
+                              Icon(
+                                Icons.beenhere,
+                                color: AppColors.primaryStrong,
+                                size: 20,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: AppSpacing.lg),
+                    FieldLabel(
+                      title: 'DIRETORIA & CARGOS',
+                      titleFontSize: 15,
+                      colorTrailing: AppColors.primaryStrong,
+                      trailing: '3 LÍDERES',
+                      icon: Icons.shield,
+                      sizeIcon: 22,
+                      color: AppColors.gold,
+                    ),
+                    
+                    SizedBox(height: AppSpacing.xs),
+
+                    ContainerDefaut(
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

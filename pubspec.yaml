@@ -18,6 +18,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # of the product and file versions while build-number is used as the build suffix.
 version: 1.0.0+1
 
+
 environment:
   sdk: ^3.11.5
 
@@ -28,6 +29,8 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  flutter_localizations:
+    sdk: flutter
   flutter:
     sdk: flutter
   get: ^4.7.3
@@ -49,6 +52,8 @@ dependencies:
   shelf_router: ^1.1.5
   uuid: ^4.6.0
   material_ui: ^1.11.1
+
+  
   
 
 dev_dependencies:

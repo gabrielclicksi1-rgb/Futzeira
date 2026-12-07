@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ActiveClubCard extends StatelessWidget {
   final String badgeUrl;
@@ -142,7 +142,7 @@ class _ClubEmblem extends StatelessWidget {
       child: Image.network(
         imageUrl,
         fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) => const Icon(
+        errorBuilder: (_, _, _) => const Icon(
           Icons.shield,
           color: Color(0xFF00E676),
           size: 36,

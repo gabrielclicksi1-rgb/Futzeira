@@ -1,5 +1,4 @@
 import 'package:flutter/widgets.dart';
-import 'package:futzera_app/app/core/services/auth_services.dart';
 import 'package:futzera_app/app/modules/athlete/athlete_bindings.dart';
 import 'package:futzera_app/app/modules/athlete/athlete_page.dart';
 import 'package:futzera_app/app/modules/clipboard/clipboard_bindings.dart';
@@ -77,6 +76,7 @@ class HomeController extends GetxController {
        transition: Transition.fadeIn,
       );
     }
+      return null;
    }
 
 }

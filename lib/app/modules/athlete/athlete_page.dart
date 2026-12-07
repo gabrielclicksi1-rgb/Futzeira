@@ -2,13 +2,11 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:futzera_app/app/core/ui/fut_state.dart';
-import 'package:futzera_app/app/core/ui/widget/brand_name.dart';
 import 'package:futzera_app/app/core/ui/widget/home_header.dart';
 import 'package:futzera_app/app/modules/athlete/athlete_controller.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:futzera_app/app/core/services/auth_services.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 /// HomePage inicial do Futzeira.
 ///

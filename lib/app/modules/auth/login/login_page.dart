@@ -1,5 +1,7 @@
 // ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:futzera_app/app/core/ui/app_colors.dart';
 import 'package:futzera_app/app/core/ui/fut_state.dart';
 import 'package:futzera_app/app/core/ui/widget/field_label.dart';
 import 'package:futzera_app/app/core/ui/widget/header.dart';
@@ -12,7 +14,6 @@ import 'package:futzera_app/app/modules/auth/login/login_controller.dart';
 import 'package:futzera_app/app/core/ui/widget/login_atmosphere.dart';
 import 'package:futzera_app/app/core/ui/widget/round_icon_button.dart';
 
-import 'package:futzera_app/app/core/ui/app_colors.dart';
 import 'package:futzera_app/app/core/ui/app_spacing.dart';
 import 'package:validatorless/validatorless.dart';
 
@@ -39,7 +40,7 @@ class _LoginPageState extends FutState<LoginPage, LoginController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: LoginColors.background,
+      backgroundColor: AppColors.background,
       body: Stack(
         children: [
           LoginAtmosphere(),
@@ -126,7 +127,7 @@ class _LoginPageState extends FutState<LoginPage, LoginController> {
                                         AutofillHints.username,
                                       ],
                                       style: inputTextStyle(),
-                                      decoration: inputDecoration(
+                                      decoration:inputDecoration(
                                         hint: 'lucas@futzeira.com',
                                       ),
                                     ),
