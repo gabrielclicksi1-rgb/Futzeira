@@ -1,4 +1,5 @@
-// ignore: deprecated_member_use
+
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -160,28 +161,29 @@ import 'app_spacing.dart';
   }
 
   static TextTheme _buildTextTheme() {
-    final body = GoogleFonts.interTextTheme(ThemeData.dark().textTheme);
-    final display = GoogleFonts.montserratTextTheme(body);
+  final base = ThemeData.dark().textTheme;
 
-    return body.copyWith(
-      displayLarge: _displayStyle(display.displayLarge, 56, 56, 900, -2.24),
-      displayMedium: _displayStyle(display.displayMedium, 44, 44, 900, -1.32),
-      displaySmall: _displayStyle(display.displaySmall, 36, 44, 800, -0.72),
-      headlineLarge: _displayStyle(display.headlineLarge, 36, 44, 800, -0.72),
-      headlineMedium: _displayStyle(display.headlineMedium, 28, 34, 800, -0.56),
-      headlineSmall: _displayStyle(display.headlineSmall, 24, 32, 700, -0.24),
-      titleLarge: _displayStyle(display.titleLarge, 20, 28, 700, 0),
-      titleMedium: _displayStyle(display.titleMedium, 16, 24, 700, 0),
-      titleSmall: _displayStyle(display.titleSmall, 14, 20, 700, 0.1),
-      bodyLarge: _bodyStyle(body.bodyLarge, 16, 24),
-      bodyMedium: _bodyStyle(body.bodyMedium, 14, 20),
-      bodySmall: _bodyStyle(body.bodySmall, 12, 16),
-      labelLarge: _labelStyle(fontSize: 12, color: AppColors.foreground),
-      labelMedium: _labelStyle(fontSize: 11, color: AppColors.foregroundMuted),
-      labelSmall: _labelStyle(fontSize: 10, color: AppColors.foregroundMuted),
-    );
-  }
+  final body = GoogleFonts.interTextTheme(base);
+  final display = GoogleFonts.montserratTextTheme(body);
 
+  return display.copyWith(
+    displayLarge: _displayStyle(display.displayLarge, 56, 56, 900, -2.24),
+    displayMedium: _displayStyle(display.displayMedium, 44, 44, 900, -1.32),
+    displaySmall: _displayStyle(display.displaySmall, 36, 44, 800, -0.72),
+    headlineLarge: _displayStyle(display.headlineLarge, 36, 44, 800, -0.72),
+    headlineMedium: _displayStyle(display.headlineMedium, 28, 34, 800, -0.56),
+    headlineSmall: _displayStyle(display.headlineSmall, 24, 32, 700, -0.24),
+    titleLarge: _displayStyle(display.titleLarge, 20, 28, 700, 0),
+    titleMedium: _displayStyle(display.titleMedium, 16, 24, 700, 0),
+    titleSmall: _displayStyle(display.titleSmall, 14, 20, 700, 0.1),
+    bodyLarge: _bodyStyle(body.bodyLarge, 16, 24),
+    bodyMedium: _bodyStyle(body.bodyMedium, 14, 20),
+    bodySmall: _bodyStyle(body.bodySmall, 12, 16),
+    labelLarge: _labelStyle(fontSize: 12, color: AppColors.foreground),
+    labelMedium: _labelStyle(fontSize: 11, color: AppColors.foregroundMuted),
+    labelSmall: _labelStyle(fontSize: 10, color: AppColors.foregroundMuted),
+  );
+}
   static TextStyle _displayStyle(
     TextStyle? base,
     double size,

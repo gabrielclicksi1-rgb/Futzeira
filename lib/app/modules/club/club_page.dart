@@ -7,7 +7,7 @@ import 'package:futzera_app/app/core/ui/widget/home_header.dart';
 import 'package:futzera_app/app/core/ui/widget/primary_button.dart';
 import 'package:futzera_app/app/modules/club/club_controller.dart';
 import 'package:get/get.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class ClubPage extends GetView<ClubController> {
@@ -15,14 +15,17 @@ class ClubPage extends GetView<ClubController> {
 
   @override
   Widget build(BuildContext context) {
+   
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
+
         bottom: false,
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+             
               HomeHeader(
                 topName: 'Club',
                 playerName: 'User Name',
@@ -175,15 +178,16 @@ class ClubPage extends GetView<ClubController> {
                                             padding: const EdgeInsets.only(
                                               right: 3,
                                             ),
-                                            child: Text('Quinta-feira'),
+                                            child: Text('Quinta-feira',style: Theme.of(context).textTheme.bodyMedium,),
                                           ),
                                           Padding(
                                             padding: const EdgeInsets.only(
                                               right: 3,
                                             ),
-                                            child: Text('21:00'),
+                                            child: Text('21:00', style: const TextStyle(color: Colors.white),),
                                           ),
-                                          Text('Arena Morumbi'),
+                                          Text('Arena Morumbi',style: const TextStyle(color: AppColors.foreground),
+),
                                         ],
                                       ),
                                       Row(

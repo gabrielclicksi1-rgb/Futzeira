@@ -14,12 +14,6 @@ class FutzeiraApp extends StatelessWidget {
     return GetMaterialApp(
       title: 'FUTZEIRA',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: FutzeiraColors.background,
-        fontFamily: 'Inter',
-        useMaterial3: true,
-      ),
       home: const SplashPage(),
     );
   }
