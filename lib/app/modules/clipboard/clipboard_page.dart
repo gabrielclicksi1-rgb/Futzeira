@@ -57,11 +57,10 @@ class ClipboardPage extends GetView<ClipboardController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: Stack(
-        children: [
-          SafeArea(
-            bottom: false,
-            child: LayoutBuilder(
+      body: SafeArea(
+        child: Stack(
+          children: [
+            LayoutBuilder(
               builder: (context, constraints) {
                 final double horizontalPadding = AppSpacing.pageMargin * 2;
                 final double maxFieldWidth =
@@ -69,7 +68,7 @@ class ClipboardPage extends GetView<ClipboardController> {
                   240.0,
                   420.0,
                 );
-
+            
                 double larguraDisponivel;
                 if (constraints.maxWidth >= 600) {
                   larguraDisponivel = math.min(400.0, maxFieldWidth);
@@ -81,10 +80,10 @@ class ClipboardPage extends GetView<ClipboardController> {
                 } else {
                   larguraDisponivel = maxFieldWidth;
                 }
-
+            
                 // Mantém a altura sempre proporcional à largura do campo
                 final double alturaDisponivel = larguraDisponivel * 1.25;
-
+            
                 return Center(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.symmetric(
@@ -121,7 +120,7 @@ class ClipboardPage extends GetView<ClipboardController> {
                                       Builder(
                                         builder: (context) {
                                           final slot = controller.activeSlots[i];
-
+            
                                           return Positioned(
                                             left: larguraDisponivel * slot.nx,
                                             top: alturaDisponivel * slot.ny,
@@ -169,17 +168,17 @@ class ClipboardPage extends GetView<ClipboardController> {
                 );
               },
             ),
-          ),
-          HomeHeader(
-            topName: 'Prancheta',
-            playerName: 'User Name',
-            level: 14,
-            rating: 84,
-            onProfileTap: () {
-              // TODO: navegar para a página de perfil.
-            },
-          ),
-        ],
+            HomeHeader(
+              topName: 'Prancheta',
+              playerName: 'User Name',
+              level: 14,
+              rating: 84,
+              onProfileTap: () {
+                // TODO: navegar para a página de perfil.
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -424,83 +423,85 @@ class PlayerWidget extends StatelessWidget {
     return Column(
        mainAxisSize: MainAxisSize.min,
       children: [
-        Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Container(
-              padding: EdgeInsets.all(2),
-              decoration: BoxDecoration(
-                 color: AppColors.goldContainer,
-                shape: BoxShape.circle,
-              ),
-              child: CircleAvatar(
-                radius: fiedWidth * 0.050,
-                backgroundImage: NetworkImage('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwjK5A1FfvsuON0qiuZ9S0xaFb2LnwSEvd6nq-uKsx4exfgzCozwbC0uI&s=10',),
-                
-              ),
-            ),
-            
-            // posição do jogador.
-            Positioned(
-              right:sizePosition * 3 ,
-              top:sizePosition * 2.5,
-              child: Container(
-                width: fontSizeNumber * 1.8,
-                height: fontSizeNumber * 1.2,
+        SafeArea(
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                padding: EdgeInsets.all(2),
                 decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(20),
+                   color: AppColors.goldContainer,
+                  shape: BoxShape.circle,
                 ),
-                child: Center(
-                  child: Text(
-                    playerPosition,
-                    style: TextStyle(color: Colors.cyanAccent, fontSize: fontSizePosition, fontWeight: FontWeight.bold ),
+                child: CircleAvatar(
+                  radius: fiedWidth * 0.050,
+                  backgroundImage: NetworkImage('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwjK5A1FfvsuON0qiuZ9S0xaFb2LnwSEvd6nq-uKsx4exfgzCozwbC0uI&s=10',),
+                  
+                ),
+              ),
+              
+              // posição do jogador.
+              Positioned(
+                right:sizePosition * 3 ,
+                top:sizePosition * 2.5,
+                child: Container(
+                  width: fontSizeNumber * 1.8,
+                  height: fontSizeNumber * 1.2,
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Center(
+                    child: Text(
+                      playerPosition,
+                      style: TextStyle(color: Colors.cyanAccent, fontSize: fontSizePosition, fontWeight: FontWeight.bold ),
+                    ),
                   ),
                 ),
               ),
-            ),
-
-             //overAll do jogador 
-             Positioned(
-              left: sizePosition * 3,
-              top: sizePosition * 2.3,
-              child: Container(
-                width: fontSizeNumber * 1.8,
-                height: fontSizeNumber * 1.4,
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Center(
-                  child: Text(
-                    overAll,
-                    style: TextStyle(color: AppColors.primary, fontSize: fontSizeNumber, fontWeight: FontWeight.bold),
+          
+               //overAll do jogador 
+               Positioned(
+                left: sizePosition * 3,
+                top: sizePosition * 2.3,
+                child: Container(
+                  width: fontSizeNumber * 1.8,
+                  height: fontSizeNumber * 1.4,
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Center(
+                    child: Text(
+                      overAll,
+                      style: TextStyle(color: AppColors.primary, fontSize: fontSizeNumber, fontWeight: FontWeight.bold),
+                    ),
                   ),
                 ),
               ),
-            ),
-
-
-            //numero do jogador
-            Positioned(
-              right: sizePosition * 2.8,
-              bottom: sizePosition * 2.8,
-              child: Container(
-                width: fontSizeNumber * 1.8,
-                height: fontSizeNumber * 1.4,
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Center(
-                  child: Text(
-                    playerNumber,
-                    style: TextStyle(color: AppColors.gold, fontSize: fontSizeNumber, fontWeight: FontWeight(900)),
+          
+          
+              //numero do jogador
+              Positioned(
+                right: sizePosition * 2.8,
+                bottom: sizePosition * 2.8,
+                child: Container(
+                  width: fontSizeNumber * 1.8,
+                  height: fontSizeNumber * 1.4,
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Center(
+                    child: Text(
+                      playerNumber,
+                      style: TextStyle(color: AppColors.gold, fontSize: fontSizeNumber, fontWeight: FontWeight(900)),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
 
         // nome do jogador

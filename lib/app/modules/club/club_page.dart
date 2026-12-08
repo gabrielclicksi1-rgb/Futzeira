@@ -135,69 +135,73 @@ class ClubPage extends GetView<ClubController> {
                                     ),
                                   ),
                                   SizedBox(width: AppSpacing.md),
-                                  Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          Text(
-                                            'Trovão Azul F.C',
-                                            style: GoogleFonts.montserrat(
-                                              fontWeight: FontWeight.w700,
-                                              fontSize: 20,
-                                              letterSpacing: 0.8,
-                                              color: AppColors.inverseSurface,
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          children: [
+                                            Text(
+                                              'Trovão Azul F.C',
+                                              style: GoogleFonts.montserrat(
+                                                fontWeight: FontWeight.w700,
+                                                fontSize: 20,
+                                                letterSpacing: 0.8,
+                                                color: AppColors.inverseSurface,
+                                              ),
                                             ),
-                                          ),
-
-                                          SizedBox(width: AppSpacing.lg),
-
-                                          Text(
-                                            'OVR 79',
-                                            style: TextStyle(
-                                              color: AppColors.cyan,
+                                    
+                                            SizedBox(width: AppSpacing.lg),
+                                    
+                                            Text(
+                                              'OVR 79',
+                                              style: TextStyle(
+                                                color: AppColors.cyan,
+                                              ),
                                             ),
-                                          ),
-                                        ],
-                                      ),
-
-                                      Row(
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                              right: 3,
+                                          ],
+                                        ),
+                                    
+                                        Row(
+                                          children: [
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                right: 3,
+                                              ),
+                                              child: Icon(
+                                                Icons.edit_calendar_rounded,
+                                                color: AppColors.primary,
+                                                size: 14,
+                                              ),
                                             ),
-                                            child: Icon(
-                                              Icons.edit_calendar_rounded,
-                                              color: AppColors.primary,
-                                              size: 14,
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                right: 3,
+                                              ),
+                                              child: Text('Quinta-feira'),
                                             ),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                              right: 3,
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                right: 3,
+                                              ),
+                                              child: Text('21:00', style: const TextStyle(color: Colors.white),),
                                             ),
-                                            child: Text('Quinta-feira',style: Theme.of(context).textTheme.bodyMedium,),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                              right: 3,
+                                            Text('Arena Morumbi',style: const TextStyle(color: AppColors.foreground),
+                                    ),
+                                          ],
+                                        ),
+                                        Row(
+                                          children: [
+                                            Expanded(
+                                              child: Text(
+                                                'Taxa de quadra: 50% / 50% (RS 100 por time)',
+                                              ),
                                             ),
-                                            child: Text('21:00', style: const TextStyle(color: Colors.white),),
-                                          ),
-                                          Text('Arena Morumbi',style: const TextStyle(color: AppColors.foreground),
-),
-                                        ],
-                                      ),
-                                      Row(
-                                        children: [
-                                          Text(
-                                            'Taxa de quadra: 50% / 50% (RS 100 por time)',
-                                          ),
-                                        ],
-                                      ),
-                                    ],
+                                          ],
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ],
                               ),
@@ -207,61 +211,67 @@ class ClubPage extends GetView<ClubController> {
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    PrimaryButton(
-                                      height: 45,
-                                      width: 120,
-                                      shadowColor: AppColors.background,
-                                      gradientColor: [
-                                        AppColors.surfaceBright,
-                                        AppColors.surfaceBright,
-                                      ],
-                                      widgetfinaly: Center(
-                                        child: Text(
-                                          'Recusar',
-                                          style: GoogleFonts.montserrat(
-                                            fontWeight: FontWeight.w700,
-                                            fontSize: 16,
-                                            letterSpacing: 0.8,
-                                            color: AppColors.foregroundMuted,
+                                    Expanded(
+                                      child: PrimaryButton(
+                                        height: 45,
+                                        width: 120,
+                                        shadowColor: AppColors.background,
+                                        gradientColor: [
+                                          AppColors.surfaceBright,
+                                          AppColors.surfaceBright,
+                                        ],
+                                        widgetfinaly: Center(
+                                          child: Text(
+                                            'Recusar',
+                                            style: GoogleFonts.montserrat(
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 16,
+                                              letterSpacing: 0.8,
+                                              color: AppColors.foregroundMuted,
+                                            ),
                                           ),
                                         ),
                                       ),
                                     ),
                                     SizedBox(width: AppSpacing.xs),
 
-                                    PrimaryButton(
-                                      height: 45,
-                                      width: 120,
-                                      shadowColor: AppColors.background,
-                                      gradientColor: [
-                                        AppColors.surfaceBright,
-                                        AppColors.surfaceBright,
-                                      ],
-                                      widgetfinaly: Center(
-                                        child: Text(
-                                          'Horário',
-                                          style: GoogleFonts.montserrat(
-                                            fontWeight: FontWeight.w700,
-                                            fontSize: 16,
-                                            letterSpacing: 0.8,
-                                            color: AppColors.cyan,
+                                    Expanded(
+                                      child: PrimaryButton(
+                                        height: 45,
+                                        width: 120,
+                                        shadowColor: AppColors.background,
+                                        gradientColor: [
+                                          AppColors.surfaceBright,
+                                          AppColors.surfaceBright,
+                                        ],
+                                        widgetfinaly: Center(
+                                          child: Text(
+                                            'Horário',
+                                            style: GoogleFonts.montserrat(
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 16,
+                                              letterSpacing: 0.8,
+                                              color: AppColors.cyan,
+                                            ),
                                           ),
                                         ),
                                       ),
                                     ),
                                     SizedBox(width: AppSpacing.xs),
-                                    PrimaryButton(
-                                      height: 45,
-                                      width: 120,
-                                      shadowColor: AppColors.background,
-                                      widgetfinaly: Center(
-                                        child: Text(
-                                          "Aceitar",
-                                          style: GoogleFonts.montserrat(
-                                            fontWeight: FontWeight.w900,
-                                            fontSize: 16,
-                                            letterSpacing: 0.8,
-                                            color: AppColors.onPrimaryContainer,
+                                    Expanded(
+                                      child: PrimaryButton(
+                                        height: 45,
+                                        width: 120,
+                                        shadowColor: AppColors.background,
+                                        widgetfinaly: Center(
+                                          child: Text(
+                                            "Aceitar",
+                                            style: GoogleFonts.montserrat(
+                                              fontWeight: FontWeight.w900,
+                                              fontSize: 16,
+                                              letterSpacing: 0.8,
+                                              color: AppColors.onPrimaryContainer,
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -405,7 +415,14 @@ class ClubPage extends GetView<ClubController> {
                       child: Column(
                         children: [
                           Row(
-                            children: [],
+                            children: [
+                              Row(
+                                children: [
+                                  CircleAvatar(backgroundImage: NetworkImage("https://s2-ge.glbimg.com/QLAVvs21vaT7GJUOdt5ExqY3EIw=/0x0:900x1064/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/N/h/B5pzusSTClV3AQBWqAyQ/b3776243-7460-49de-9c89-93fabad5379e.jfif",),),
+                                  SizedBox(width: AppSpacing.md),
+                                ],
+                              )
+                            ],
                           ),
                         ],
                       ),

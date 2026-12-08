@@ -83,20 +83,24 @@ class HomeHeader extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text(
-                      'NÍVEL $level',
-                      style: const TextStyle(
-                        color: AppColors.text,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w900,
+                    Expanded(
+                      child: Text(
+                        'NÍVEL $level',
+                        style: const TextStyle(
+                          color: AppColors.text,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
                     ),
-                    Text(
-                      'OVR $rating',
-                      style: const TextStyle(
-                        color: AppColors.muted,
-                        fontSize: 9,
-                        fontWeight: FontWeight.w700,
+                    Expanded(
+                      child: Text(
+                        'OVR $rating',
+                        style: const TextStyle(
+                          color: AppColors.muted,
+                          fontSize: 9,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ],

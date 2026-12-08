@@ -52,6 +52,7 @@ dependencies:
   shelf_router: ^1.1.5
   uuid: ^4.6.0
   material_ui: ^1.11.1
+  collection: ^1.19.1
 
   
   

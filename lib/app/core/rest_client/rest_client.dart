@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
 class RestClient extends GetConnect {
-  final _backendBaseUrl = 'http://localhost:8080/users';
+  final _backendBaseUrl = 'http://10.0.2.2:8080/users';
 
   RestClient() {
     httpClient.baseUrl = _backendBaseUrl;

@@ -159,67 +159,69 @@ class _OverallBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 100,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Color(0xFFF6D365),
-            Color(0xFFD49B1A),
-          ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: const Color(0xFFE5B22A).withValues( alpha: 0.28),
-            blurRadius: 16,
-            spreadRadius: 1,
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Text(
-            'OVERALL',
-            style: TextStyle(
-              color: Color(0xFF2B1E00),
-              fontSize: 10,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 1.0,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Row(
-            
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text(
-                '$overall',
-                style: const TextStyle(
-                  color: Color(0xFF140E00),
-                  fontSize: 30,
-                  fontWeight: FontWeight.w900,
-                  height: 1.0,
-                ),
-              ),
-              const SizedBox(width: 1),
-              const Text(
-                'OVR',
-                style: TextStyle(
-                  color: Color(0xFF2B1E00),
-                  fontSize: 10,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
+    return Expanded(
+      child: Container(
+        width: 100,
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(14),
+          gradient: const LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFFF6D365),
+              Color(0xFFD49B1A),
             ],
           ),
-        ],
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFFE5B22A).withValues( alpha: 0.28),
+              blurRadius: 16,
+              spreadRadius: 1,
+            ),
+          ],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'OVERALL',
+              style: TextStyle(
+                color: Color(0xFF2B1E00),
+                fontSize: 10,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.0,
+              ),
+            ),
+            const SizedBox(height: 2),
+            Row(
+              
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Text(
+                  '$overall',
+                  style: const TextStyle(
+                    color: Color(0xFF140E00),
+                    fontSize: 30,
+                    fontWeight: FontWeight.w900,
+                    height: 1.0,
+                  ),
+                ),
+                const SizedBox(width: 1),
+                const Text(
+                  'OVR',
+                  style: TextStyle(
+                    color: Color(0xFF2B1E00),
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
