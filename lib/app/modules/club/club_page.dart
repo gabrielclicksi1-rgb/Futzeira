@@ -414,15 +414,34 @@ class ClubPage extends GetView<ClubController> {
                     ContainerDefaut(
                       child: Column(
                         children: [
-                          Row(
-                            children: [
-                              Row(
-                                children: [
-                                  CircleAvatar(backgroundImage: NetworkImage("https://s2-ge.glbimg.com/QLAVvs21vaT7GJUOdt5ExqY3EIw=/0x0:900x1064/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/N/h/B5pzusSTClV3AQBWqAyQ/b3776243-7460-49de-9c89-93fabad5379e.jfif",),),
-                                  SizedBox(width: AppSpacing.md),
-                                ],
-                              )
-                            ],
+                          SizedBox(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Row(
+                                  children: [
+                                    CircleAvatar(backgroundImage: NetworkImage("https://s2-ge.glbimg.com/QLAVvs21vaT7GJUOdt5ExqY3EIw=/0x0:900x1064/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/N/h/B5pzusSTClV3AQBWqAyQ/b3776243-7460-49de-9c89-93fabad5379e.jfif",),),
+                                    SizedBox(width: AppSpacing.md),
+                                    Column(
+                                      children: [
+                                        Row(children: [
+                                          Text("Lucas Silva"),
+                                          SizedBox(width: AppSpacing.md,),
+                                          Text('(Você)')
+                                        ],),
+                                        Row(children: [
+                                          Text('PRESIDENTE'),
+                                          SizedBox(width: AppSpacing.md,),
+                                          Text('Capitão')
+                                        ],
+                                      )
+                                        
+                                    ],)
+                                  ],
+                                ),
+                                Text("DONO")
+                              ],
+                            ),
                           ),
                         ],
                       ),
