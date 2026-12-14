@@ -1,3 +1,4 @@
+import 'package:futzera_app/app/core/ui/app_spacing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:futzera_app/app/core/ui/app_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -34,14 +35,17 @@ class FieldLabel extends StatelessWidget {
             SizedBox(width: 5),
             Text(title, style: labelStyle(color: LoginColors.muted, fontSize: titleFontSize ?? 15)),
           ],
+        
         ),
         if (trailing != null)
-          Text(
-            trailing!,
-            style: GoogleFonts.inter(
-              color: colorTrailing,
-              fontSize: trailingFontSize ?? 12,
-              fontWeight: FontWeight.w500,
+          Expanded(
+            child: Text(
+              trailing!,
+              style: GoogleFonts.inter(
+                color: colorTrailing,
+                fontSize: trailingFontSize ?? 12,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
       ],

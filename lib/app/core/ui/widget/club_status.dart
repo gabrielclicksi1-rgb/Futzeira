@@ -209,15 +209,7 @@ class _OverallBadge extends StatelessWidget {
                     height: 1.0,
                   ),
                 ),
-                const SizedBox(width: 1),
-                const Text(
-                  'OVR',
-                  style: TextStyle(
-                    color: Color(0xFF2B1E00),
-                    fontSize: 10,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
+                
               ],
             ),
           ],

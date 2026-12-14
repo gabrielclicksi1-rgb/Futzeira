@@ -70,15 +70,50 @@ class AuthRepositoryImpl implements AuthRepository {
 
 
 
-  @override
+//   @override
+// Future<UserModel> login(String email, String password) async {
+//   final result = await _restClient.get(
+//     '',
+//     query: {'email': email},
+//   );
+
+//   if (result.hasError) {
+//     throw RestClientException('Erro ao consultar usuários');
+//   }
+
+//   final users = result.body as List;
+
+//   final user = users.firstWhereOrNull(
+//     (user) =>
+//         user['email'] == email &&
+//         user['password'] == password,
+//   );
+
+//   if (user == null) {
+//     throw UserNotfoundException();
+//   }
+
+//   return UserModel.fromMap(user);
+// }
+
+
+
+
+
+@override
 Future<UserModel> login(String email, String password) async {
-  final result = await _restClient.get(
-    '',
-    query: {'email': email},
-  );
+  final result = await _restClient.get('/users');
+  
+
+  log('STATUS: ${result.statusCode}');
+  log('BODY: ${result.body}');
+  log('BODY TYPE: ${result.body.runtimeType}');
+  log('ERROR: ${result.statusText}');
 
   if (result.hasError) {
-    throw RestClientException('Erro ao consultar usuários');
+    throw RestClientException(
+      'Erro ao consultar usuários: ${result.statusCode}',
+    );
   }
 
   final users = result.body as List;
