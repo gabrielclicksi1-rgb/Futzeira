@@ -15,17 +15,15 @@ class ClubPage extends GetView<ClubController> {
 
   @override
   Widget build(BuildContext context) {
-   
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
-
         bottom: false,
         child: SingleChildScrollView(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
+            //mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            // crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-             
               HomeHeader(
                 topName: 'Club',
                 playerName: 'User Name',
@@ -36,7 +34,7 @@ class ClubPage extends GetView<ClubController> {
                 },
               ),
               Padding(
-                padding: const EdgeInsets.all(20.0),
+                padding: const EdgeInsets.all(5.0),
                 child: Column(
                   children: [
                     SizedBox(height: AppSpacing.md),
@@ -53,8 +51,11 @@ class ClubPage extends GetView<ClubController> {
                     SizedBox(height: AppSpacing.md),
                     PrimaryButton(
                       widgetfinaly: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 5),
-                        
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 20,
+                          horizontal: 5,
+                        ),
+
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -84,7 +85,7 @@ class ClubPage extends GetView<ClubController> {
                                 ),
                               ],
                             ),
-                           
+
                             Expanded(
                               child: Icon(
                                 Icons.arrow_forward,
@@ -156,9 +157,9 @@ class ClubPage extends GetView<ClubController> {
                                                 color: AppColors.inverseSurface,
                                               ),
                                             ),
-                                    
+
                                             SizedBox(width: AppSpacing.lg),
-                                    
+
                                             Expanded(
                                               child: Text(
                                                 'OVR 79',
@@ -169,7 +170,7 @@ class ClubPage extends GetView<ClubController> {
                                             ),
                                           ],
                                         ),
-                                    
+
                                         Row(
                                           children: [
                                             Padding(
@@ -192,11 +193,22 @@ class ClubPage extends GetView<ClubController> {
                                               padding: const EdgeInsets.only(
                                                 right: 3,
                                               ),
-                                              child: Expanded(child: Text('21:00', style: const TextStyle(color: Colors.white),)),
+                                              child: Expanded(
+                                                child: Text(
+                                                  '21:00',
+                                                  style: const TextStyle(
+                                                    color: Colors.white,
+                                                  ),
+                                                ),
+                                              ),
                                             ),
                                             Expanded(
-                                              child: Text('Arena Morumbi',style: const TextStyle(color: AppColors.foreground),
-                                                                                  ),
+                                              child: Text(
+                                                'Arena Morumbi',
+                                                style: const TextStyle(
+                                                  color: AppColors.foreground,
+                                                ),
+                                              ),
                                             ),
                                           ],
                                         ),
@@ -279,7 +291,8 @@ class ClubPage extends GetView<ClubController> {
                                               fontWeight: FontWeight.w900,
                                               fontSize: 16,
                                               letterSpacing: 0.8,
-                                              color: AppColors.onPrimaryContainer,
+                                              color:
+                                                  AppColors.onPrimaryContainer,
                                             ),
                                           ),
                                         ),
@@ -304,11 +317,11 @@ class ClubPage extends GetView<ClubController> {
                       sizeIcon: 22,
                       color: AppColors.primaryContainer,
                     ),
-                    SizedBox(height: AppSpacing.sm),
+                    SizedBox(height: AppSpacing.xs),
                     ContainerDefaut(
                       child: Center(
                         child: Padding(
-                          padding: EdgeInsetsGeometry.all(8),
+                          padding: EdgeInsets.all(8),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
@@ -417,41 +430,88 @@ class ClubPage extends GetView<ClubController> {
                       sizeIcon: 22,
                       color: AppColors.gold,
                     ),
-                    
+
                     SizedBox(height: AppSpacing.xs),
 
                     ContainerDefaut(
-                      
                       child: Column(
                         children: [
                           SizedBox(
                             child: Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Row(
                                     children: [
-                                      CircleAvatar(backgroundImage: NetworkImage("https://s2-ge.glbimg.com/QLAVvs21vaT7GJUOdt5ExqY3EIw=/0x0:900x1064/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/N/h/B5pzusSTClV3AQBWqAyQ/b3776243-7460-49de-9c89-93fabad5379e.jfif",),),
+                                      CircleAvatar(
+                                        backgroundImage: NetworkImage(
+                                          "https://s2-ge.glbimg.com/QLAVvs21vaT7GJUOdt5ExqY3EIw=/0x0:900x1064/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/N/h/B5pzusSTClV3AQBWqAyQ/b3776243-7460-49de-9c89-93fabad5379e.jfif",
+                                        ),
+                                      ),
                                       SizedBox(width: AppSpacing.md),
                                       Column(
                                         children: [
-                                          Row(children: [
-                                            Text("Lucas Silva"),
-                                            SizedBox(width: AppSpacing.md,),
-                                            Text('(Você)')
-                                          ],),
-                                          Row(children: [
-                                            Text('PRESIDENTE'),
-                                            SizedBox(width: AppSpacing.md,),
-                                            Text('Capitão')
-                                          ],
-                                        )
-                                          
-                                      ],)
+                                          Row(
+                                            children: [
+                                              Text("Lucas Silva"),
+                                              SizedBox(width: AppSpacing.md),
+                                              Text('(Você)'),
+                                            ],
+                                          ),
+                                          Row(
+                                            children: [
+                                              Text('PRESIDENTE'),
+                                              SizedBox(width: AppSpacing.md),
+                                              Text('Capitão'),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
                                     ],
                                   ),
-                                  Text("DONO")
+                                  Text("DONO"),
+                                ],
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Row(
+                                    children: [
+                                      CircleAvatar(
+                                        backgroundImage: NetworkImage(
+                                          "https://s2-ge.glbimg.com/QLAVvs21vaT7GJUOdt5ExqY3EIw=/0x0:900x1064/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2025/N/h/B5pzusSTClV3AQBWqAyQ/b3776243-7460-49de-9c89-93fabad5379e.jfif",
+                                        ),
+                                      ),
+                                      SizedBox(width: AppSpacing.md),
+                                      Column(
+                                        children: [
+                                          Row(
+                                            children: [
+                                              Text("Gabriel Oliveira"),
+                                              SizedBox(width: AppSpacing.md),
+                                              Text('(ele)'),
+                                            ],
+                                          ),
+                                          Row(
+                                            children: [
+                                              Text('Treinador'),
+                                              SizedBox(width: AppSpacing.md),
+                                              Text('Assistente'),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                  Text("TÁTICO"),
                                 ],
                               ),
                             ),
@@ -459,6 +519,62 @@ class ClubPage extends GetView<ClubController> {
                         ],
                       ),
                     ),
+                    SizedBox(height: AppSpacing.sm),
+                    Stack(
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: ContainerDefaut(
+                                //shadowColor: AppColors.background,
+                                //gradientColor: [const Color.fromARGB(255, 28, 31, 35), const Color.fromARGB(255, 28, 31, 35)],
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    vertical: 18,
+                                    horizontal: 1,
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(Icons.person_add_alt_1),
+                                      SizedBox(width: AppSpacing.sm),
+                                      Text('CONVIDAR VIA QR / LINK'),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: AppSpacing.xs),
+                            Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                ContainerDefaut(
+                                  //shadowColor: AppColors.background,
+                                  //gradientColor: [const Color.fromARGB(255, 28, 31, 35),const Color.fromARGB(255, 28, 31, 35)],
+                                  child: Padding(
+                                    padding: EdgeInsets.all(18),
+                                    child: Icon(Icons.pending_actions),
+                                  ),
+                                ),
+                                Positioned(
+                                  left: 48,
+                                  bottom: 48,
+                                  child: Container(
+                                  width: 18,
+                                  height: 18,
+                                  decoration: BoxDecoration(
+                                    color: Colors.yellow,
+                                    borderRadius: BorderRadius.circular(20.0),
+                                  ),
+                                  child: Center(child: Text('2', style: TextStyle(color: AppColors.background, fontWeight: FontWeight.w900, fontSize: 10), )),
+                                ))
+                              ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: AppSpacing.sm),
                   ],
                 ),
               ),

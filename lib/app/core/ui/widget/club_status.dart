@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class ActiveClubCard extends StatelessWidget {
   final String badgeUrl;
@@ -318,7 +318,7 @@ class _StatItem extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            color: Colors.white.withValues( alpha: 0.05),
+            color: const Color.fromARGB(161, 255, 255, 255),
             fontSize: 9.5,
             fontWeight: FontWeight.w700,
             letterSpacing: 0.4,

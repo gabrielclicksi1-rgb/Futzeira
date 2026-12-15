@@ -1,5 +1,5 @@
 import 'package:futzera_app/app/core/ui/app_spacing.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:futzera_app/app/core/ui/app_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -27,16 +27,18 @@ class FieldLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    
       children: [
         Row(
+        
           children: [
             Icon(icon, size: sizeIcon, color: color),
             SizedBox(width: 5),
             Text(title, style: labelStyle(color: LoginColors.muted, fontSize: titleFontSize ?? 15)),
+            
           ],
-        
         ),
+        SizedBox(width: AppSpacing.md),
         if (trailing != null)
           Expanded(
             child: Text(
