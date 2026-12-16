@@ -1,31 +1,6 @@
-import 'package:futzera_app/app/modules/clipboard/clipboard_page.dart';
 import 'package:get/get.dart';
+import './models/clipboard_models.dart';
 
-class ActivePlayerSlot {
-  final String role;
-  final String name;
-  final String number;
-  final double nx;
-  final double ny;
-
-  const ActivePlayerSlot({
-    required this.role,
-    required this.name,
-    required this.number,
-    required this.nx,
-    required this.ny,
-  });
-
-  ActivePlayerSlot copyWith({double? nx, double? ny}) {
-    return ActivePlayerSlot(
-      role: role,
-      name: name,
-      number: number,
-      nx: nx ?? this.nx,
-      ny: ny ?? this.ny,
-    );
-  }
-}
 
 class ClipboardController extends GetxController {
   final RxList<ActivePlayerSlot> activeSlots = <ActivePlayerSlot>[].obs;
@@ -33,7 +8,7 @@ class ClipboardController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    loadFormation('4-3-3');
+    loadFormation('4-2-3-1');
   }
 
   void loadFormation(String formationKey) {
@@ -45,17 +20,17 @@ class ClipboardController extends GetxController {
       ('Rodrigo', '4'),
       ('Enzo', '6'),
       ('Lucas', '5'),
-      ('Gabriel', '10'),
-      ('Pedro', '8'),
-      ('Rafael', '11'),
-      ('Bruno', '9'),
-      ('Caio', '7'),
+      ('Gabriel', '8'),
+      ('Pedro', '11'),
+      ('Rafael', '7'),
+      ('Bruno', '10'),
+      ('Caio', '9'),
     ];
 
     activeSlots.assignAll([
       for (int i = 0; i < baseSlots.length; i++)
         ActivePlayerSlot(
-          role: baseSlots[i].role,
+          positionedPlayer: baseSlots[i].role,
           name: mockPlayers[i % mockPlayers.length].$1,
           number: mockPlayers[i % mockPlayers.length].$2,
           nx: baseSlots[i].nx,
@@ -75,10 +50,50 @@ class ClipboardController extends GetxController {
   if (fieldWidth <= 0 || fieldHeight <= 0) return;
 
   final current = activeSlots[index];
-  final nextNx = (current.nx + (deltaX / fieldWidth)).clamp(0.03, 0.97);
+  final nextNx = (current.nx + (deltaX / fieldWidth)).clamp(0.03, 0.97).toDouble();
   // >>> AJUSTE AQUI: amplie o limite inferior (ex: 0.98) <<<
-  final nextNy = (current.ny + (deltaY / fieldHeight)).clamp(0.03, 0.98);
+  final nextNy = (current.ny + (deltaY / fieldHeight)).clamp(0.03, 0.98).toDouble();
 
-  activeSlots[index] = current.copyWith(nx: nextNx, ny: nextNy);
+
+  final newPosition = getPositionByCoordinates(nextNx, nextNy);
+
+  activeSlots[index] = current.copyWith(
+    nx: nextNx,
+    ny: nextNy,
+    positionedPlayer: newPosition,
+    );
 }
+
+
+
+
+String getPositionByCoordinates(double nx, double ny) {
+  // Goleiro: região central próxima ao próprio gol.
+  if (ny >= 0.88 && nx >= 0.35 && nx <= 0.65) {
+    return 'GOL';
+  }
+
+  // Região defensiva.
+  if (ny >= 0.67) {
+    if (nx < 0.33) return 'LE';
+    if (nx > 0.67) return 'LD';
+    return 'ZAG';
+  }
+
+  // Região do meio-campo.
+  if (ny >= 0.33) {
+    if (nx < 0.33) return 'ME';
+    if (nx > 0.67) return 'MD';
+
+    return ny >= 0.50 ? 'VOL' : 'MEI';
+  }
+
+  // Região ofensiva.
+  if (nx < 0.33) return 'PE';
+  if (nx > 0.67) return 'PD';
+
+  return 'ATA';
+}
+
+
 }

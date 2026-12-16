@@ -189,11 +189,11 @@ class ClubPage extends GetView<ClubController> {
                                               ),
                                               child: Text('Quinta-feira'),
                                             ),
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                right: 3,
-                                              ),
-                                              child: Expanded(
+                                            Expanded(
+                                              child: Padding(
+                                                padding: const EdgeInsets.only(
+                                                  right: 3,
+                                                ),
                                                 child: Text(
                                                   '21:00',
                                                   style: const TextStyle(
@@ -560,14 +560,24 @@ class ClubPage extends GetView<ClubController> {
                                   left: 48,
                                   bottom: 48,
                                   child: Container(
-                                  width: 18,
-                                  height: 18,
-                                  decoration: BoxDecoration(
-                                    color: Colors.yellow,
-                                    borderRadius: BorderRadius.circular(20.0),
+                                    width: 18,
+                                    height: 18,
+                                    decoration: BoxDecoration(
+                                      color: Colors.yellow,
+                                      borderRadius: BorderRadius.circular(20.0),
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        '2',
+                                        style: TextStyle(
+                                          color: AppColors.background,
+                                          fontWeight: FontWeight.w900,
+                                          fontSize: 10,
+                                        ),
+                                      ),
+                                    ),
                                   ),
-                                  child: Center(child: Text('2', style: TextStyle(color: AppColors.background, fontWeight: FontWeight.w900, fontSize: 10), )),
-                                ))
+                                ),
                               ],
                             ),
                           ],
