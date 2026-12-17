@@ -7,7 +7,6 @@ abstract class AuthRepository {
     String userName,
     String email,
     String password,
-    String position,
-    String dominantFoot,
+   
   );
 }

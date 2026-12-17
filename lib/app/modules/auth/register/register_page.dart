@@ -337,32 +337,31 @@ class _RegistrarPageState extends FutState<RegisterPage, RegisterController> {
 
                               ElevatedButton(
                                 onPressed: () {
-                                  final dominantFoot = controller.dominantFoot.value;
-                                  final position =
-                                      controller.selectedPosition.value;
-                                  if (position == null) {
+                                  // Verifica se pelo menos uma posição foi selecionada.
+                                  if (controller.selectedPositions.isEmpty) {
                                     Get.snackbar(
                                       'Atenção',
-                                      'Selecione uma posição de destaque.',
+                                      'Selecione pelo menos uma posição de destaque.',
                                     );
                                     return;
                                   }
 
-                                  // Envie `position` junto com os demais dados do cadastro.
-                                  //controller.register(position);
+                                  // Valida os campos do formulário.
                                   final formValid =
                                       _formKey.currentState?.validate() ??
                                       false;
-                                  if (formValid) {
-                                    controller.register(
-                                      name: _nameController.text,
-                                      userName: _userNameController.text,
-                                      email: _emailController.text,
-                                      password: _passwordController.text,
-                                      position: position,
-                                     dominantFoot: dominantFoot,
-                                    );
+
+                                  if (!formValid) {
+                                    return;
                                   }
+
+                                  // Realiza o cadastro.
+                                  controller.register(
+                                    name: _nameController.text.trim(),
+                                    userName: _userNameController.text.trim(),
+                                    email: _emailController.text.trim(),
+                                    password: _passwordController.text,
+                                  );
                                 },
                                 child: const Text('CRIAR CONTA'),
                               ),

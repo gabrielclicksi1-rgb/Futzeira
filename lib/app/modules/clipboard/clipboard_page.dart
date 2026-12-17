@@ -5,11 +5,9 @@ import 'package:futzera_app/app/modules/clipboard/modules/soccer_field.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:futzera_app/app/core/ui/app_colors.dart';
 import 'package:futzera_app/app/core/ui/app_spacing.dart';
-import 'package:futzera_app/app/core/ui/widget/home_header.dart';
 import 'package:get/get.dart';
 import './clipboard_controller.dart';
-
-
+import 'package:futzera_app/app/modules/clipboard/modules/position_zones.dart';
 
 class ClipboardPage extends GetView<ClipboardController> {
   const ClipboardPage({super.key});
@@ -26,10 +24,10 @@ class ClipboardPage extends GetView<ClipboardController> {
                 final double horizontalPadding = AppSpacing.pageMargin * 2;
                 final double maxFieldWidth =
                     (constraints.maxWidth - horizontalPadding).clamp(
-                  240.0,
-                  420.0,
-                );
-            
+                      240.0,
+                      420.0,
+                    );
+
                 double larguraDisponivel;
                 if (constraints.maxWidth >= 600) {
                   larguraDisponivel = math.min(400.0, maxFieldWidth);
@@ -41,10 +39,10 @@ class ClipboardPage extends GetView<ClipboardController> {
                 } else {
                   larguraDisponivel = maxFieldWidth;
                 }
-            
+
                 // Mantém a altura sempre proporcional à largura do campo
-                final double alturaDisponivel = larguraDisponivel * 1.25;
-            
+                final double alturaDisponivel = larguraDisponivel * 1.35;
+
                 return Center(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.symmetric(
@@ -65,30 +63,35 @@ class ClipboardPage extends GetView<ClipboardController> {
                                   color: AppColors.surfaceLowest,
                                   borderRadius: BorderRadius.circular(12),
                                 ),
-                                
                               ),
                               Positioned.fill(
                                 child: CustomPaint(painter: SoccerField()),
                               ),
+                              
                               // >>> AQUI ESTÁ O BLOCO INSERIDO PARA ARRASTAR <<<
                               Obx(() {
                                 return Stack(
-                                   clipBehavior: Clip.none,
+                                  clipBehavior: Clip.none,
                                   fit: StackFit.expand,
                                   children: [
-                                    for (int i = 0;
-                                        i < controller.activeSlots.length;
-                                        i++) ...[
+                                    for (
+                                      int i = 0;
+                                      i < controller.activeSlots.length;
+                                      i++
+                                    ) ...[
                                       Builder(
                                         builder: (context) {
-                                          final slot = controller.activeSlots[i];
-            
+                                          final slot =
+                                              controller.activeSlots[i];
+
                                           return Positioned(
                                             left: larguraDisponivel * slot.nx,
                                             top: alturaDisponivel * slot.ny,
                                             child: FractionalTranslation(
-                                              translation:
-                                                  const Offset(-0.5, -0.35),
+                                              translation: const Offset(
+                                                -0.5,
+                                                -0.35,
+                                              ),
                                               child: GestureDetector(
                                                 behavior:
                                                     HitTestBehavior.opaque,
@@ -105,10 +108,13 @@ class ClipboardPage extends GetView<ClipboardController> {
                                                   cursor:
                                                       SystemMouseCursors.grab,
                                                   child: PlayerWidget(
+                                                    playerPositions: ['LD', 'CA'],
                                                     playerName: slot.name,
                                                     playerNumber: slot.number,
-                                                    positionedPlayer: slot.positionedPlayer,
-                                                    fiedWidth: larguraDisponivel,
+                                                    positionedPlayer:
+                                                        slot.positionedPlayer,
+                                                    fiedWidth:
+                                                        larguraDisponivel,
                                                   ),
                                                 ),
                                               ),
@@ -130,19 +136,18 @@ class ClipboardPage extends GetView<ClipboardController> {
                 );
               },
             ),
-            HomeHeader(
-              topName: 'Prancheta',
-              playerName: 'User Name',
-              level: 14,
-              rating: 84,
-              onProfileTap: () {
-                // TODO: navegar para a página de perfil.
-              },
-            ),
+            // HomeHeader(
+            //   topName: 'Prancheta',
+            //   playerName: 'User Name',
+            //   level: 14,
+            //   rating: 84,
+            //   onProfileTap: () {
+            //     // TODO: navegar para a página de perfil.
+            //   },
+            // ),
           ],
         ),
       ),
     );
   }
 }
-

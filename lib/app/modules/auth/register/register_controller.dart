@@ -1,5 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
-//import 'package:futzera_app/app/repositories/auth/auth_repository.dart';
 import 'dart:developer';
 
 import 'package:futzera_app/app/core/constants/constants.dart';
@@ -7,19 +5,58 @@ import 'package:futzera_app/app/core/mixins/loader_mixin.dart';
 import 'package:futzera_app/app/core/mixins/messages_mixin.dart';
 import 'package:futzera_app/app/core/rest_client/rest_client.dart';
 import 'package:futzera_app/app/repositories/auth/auth_repository.dart';
+import 'package:futzera_app/app/repositories/player_profile/player_profile_repository.dart';
+import 'package:futzera_app/domain/entities/player_profile.dart';
+import 'package:futzera_app/domain/enums/dominant_foot.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
 class RegisterController extends GetxController
     with LoaderMixin, MessagesMixin {
   final AuthRepository _authRepository;
-  final RxnString selectedPosition = RxnString();
+  final PlayerProfileRepository _playerProfileRepository;
+
+  final RxList<String> selectedPositions = <String>[].obs;
   final dominantFoot = 'Destro'.obs;
+
   final _loading = false.obs;
   final _message = Rxn<MessageModel>();
 
-  void selectPosition(String position) {
-    selectedPosition.value = position;
+  RegisterController({
+    required AuthRepository authRepository,
+    required PlayerProfileRepository playerProfileRepository,
+  }) : _authRepository = authRepository,
+       _playerProfileRepository = playerProfileRepository;
+
+  void togglePosition(String position) {
+    if (selectedPositions.contains(position)) {
+      selectedPositions.remove(position);
+    } else {
+      selectedPositions.add(position);
+    }
+  }
+
+  void selectDominantFoot(String foot) {
+    dominantFoot.value = foot;
+  }
+
+  DominantFoot _convertDominantFoot(String foot) {
+    switch (foot.toLowerCase()) {
+      case 'destro':
+      case 'right':
+        return DominantFoot.right;
+
+      case 'canhoto':
+      case 'left':
+        return DominantFoot.left;
+
+      case 'ambidestro':
+      case 'both':
+        return DominantFoot.both;
+
+      default:
+        throw ArgumentError('Pé dominante inválido: $foot');
+    }
   }
 
   Future<void> register({
@@ -27,35 +64,40 @@ class RegisterController extends GetxController
     required String userName,
     required String email,
     required String password,
-    required String position,
-    String dominantFoot = 'destro',
   }) async {
-     try {
-    _loading.toggle();
+    _loading.value = true;
 
-   final userLogged = await _authRepository.register(
-      name,
-      userName,
-      email,
-      password,
-      position,
-      dominantFoot,
-    ); // Envie nome, apelido, foto e `position` para o cadastro.
-      _loading.toggle();
-      GetStorage().write(Constants.USER_KEY, userLogged.id);
-      //Get.back();
-      // _message(
-      //   MessageModel(
-      //     title: 'Sucesso',
-      //     message: "Cadastro realizado com sucesso",
-      //     type: MessageType.info,
-      //   ),
-      // );
+    try {
+      // 1. Cria a conta do usuário.
+      final userLogged = await _authRepository.register(
+        name,
+        userName,
+        email,
+        password,
+      );
+
+      // 2. Cria a entidade do perfil esportivo.
+      final playerProfile = PlayerProfile(
+        userId: userLogged.id.toString(),
+        positions: selectedPositions.toList(),
+        dominantFoot: _convertDominantFoot(dominantFoot.value),
+      );
+
+      // 3. Persiste o perfil esportivo.
+      await _playerProfileRepository.create(playerProfile);
+
+      // 4. Armazena o ID após concluir as duas operações.
+      await GetStorage().write(
+        Constants.USER_KEY,
+        userLogged.id,
+      );
     } on RestClientException catch (e, s) {
-      _loading.toggle();
-      Get.back();
-      // TODO: Voltar quando fizer o Login
-      log('Erro ao registrar usuário', error: e, stackTrace: s);
+      log(
+        'Erro ao registrar usuário ou perfil',
+        error: e,
+        stackTrace: s,
+      );
+
       _message(
         MessageModel(
           title: 'Erro',
@@ -64,30 +106,28 @@ class RegisterController extends GetxController
         ),
       );
     } catch (e, s) {
-      _loading.toggle();
-      log('Erro ao registrar login', error: e, stackTrace: s);
+      log(
+        'Erro ao realizar cadastro',
+        error: e,
+        stackTrace: s,
+      );
+
       _message(
         MessageModel(
           title: 'Erro',
-          message: 'Erro ao registrar usuário',
+          message: 'Não foi possível concluir o cadastro.',
           type: MessageType.error,
         ),
       );
+    } finally {
+      _loading.value = false;
     }
   }
-
-  void selectDominantFoot(String foot) {
-    dominantFoot.value = foot;
-  }
-
-  RegisterController({required AuthRepository authRepository})
-    : _authRepository = authRepository;
 
   @override
   void onInit() {
     messageListener(_message);
     loaderListener(_loading);
     super.onInit();
-    // TO
   }
 }

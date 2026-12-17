@@ -4,6 +4,7 @@ import './models/clipboard_models.dart';
 
 class ClipboardController extends GetxController {
   final RxList<ActivePlayerSlot> activeSlots = <ActivePlayerSlot>[].obs;
+  final RxInt selectedPlayerIndex = (-1).obs;
 
   @override
   void onInit() {
@@ -94,6 +95,18 @@ String getPositionByCoordinates(double nx, double ny) {
 
   return 'ATA';
 }
+
+
+
+
+void selectPlayer(int index) {
+  selectedPlayerIndex.value = index;
+}
+
+void clearSelection() {
+  selectedPlayerIndex.value = -1;
+}
+
 
 
 }

@@ -11,35 +11,32 @@ class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl({required RestClient restClient})
     : _restClient = restClient;
 
-  @override
-  Future<UserModel> register(
-    String name,
-    String userName,
-    String email,
-    String password,
-    String position,
-    String dominantFoot,
-  ) async {
-    final result = await _restClient.post('/auth/register', {
-      'name': name,
-      'username': userName,
-      'email': email,
-      'password': password,
-      'position': position,
-      'dominantFoot': dominantFoot,
-    });
+ @override
+Future<UserModel> register(
+  String name,
+  String userName,
+  String email,
+  String password,
+) async {
+  final result = await _restClient.post('/users', {
+    'name': name,
+    'username': userName,
+    'email': email,
+    'password': password,
+  });
 
-    if (result.hasError) {
-      var message = 'Erro ao registrar usuário';
-      if (result.statusCode == 400) {
-        message = result.body['error'];
-      }
-      log(message, error: result.statusText, stackTrace: StackTrace.current);
+  if (result.hasError) {
+    log(
+      'Erro ao registrar usuário',
+      error: result.statusText,
+      stackTrace: StackTrace.current,
+    );
 
-      throw RestClientException(message);
-    }
-    return UserModel.fromMap(result.body);
+    throw RestClientException('Erro ao registrar usuário');
   }
+
+  return UserModel.fromMap(result.body);
+}
 
   // @override
   // Future<UserModel> login(String email, String password) async {

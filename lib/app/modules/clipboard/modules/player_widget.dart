@@ -7,6 +7,7 @@ class PlayerWidget extends StatelessWidget {
   final String playerNumber;
   final String positionedPlayer;
   final double fiedWidth;
+  final List<String> playerPositions;
 
   const PlayerWidget({
     super.key,
@@ -14,6 +15,7 @@ class PlayerWidget extends StatelessWidget {
     required this.playerNumber,
     required this.positionedPlayer,
     required this.fiedWidth,
+    required this.playerPositions,
   });
 
   @override

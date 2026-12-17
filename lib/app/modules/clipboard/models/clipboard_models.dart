@@ -3,12 +3,14 @@ class TeamPlayer {
   final String name;
   final String number;
   final String? photoUrl;
+  final List<String> positions;
 
   const TeamPlayer({
     required this.userId,
     required this.name,
     required this.number,
     this.photoUrl,
+    required this.positions,
   });
 }
 

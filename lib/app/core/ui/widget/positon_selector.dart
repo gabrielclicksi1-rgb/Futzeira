@@ -13,28 +13,25 @@ class PositionSelector extends StatelessWidget {
   static const positions = [
     ('GOL', 'Goleiro'),
     ('ZAG', 'Zagueiro'),
-    ('LAT', 'Lateral'),
+    ('LE', 'Lateral Esquerdo'),
+    ('LD', 'Lateral direito'),
     ('VOL', 'Volante'),
+    ('MC', 'Meia Central'),
+    ('ME', 'Meia Esquerdo'),
+    ('MD', 'Meia direito'),
     ('MEI', 'Meia'),
-    ('ATA', 'Atacante'),
+    ('SA', 'Segundo Atacante'),
+    ('PE', 'Ponta esquerda'),
+    ('PD', 'Ponta direita'),
+    ('CA', 'Centro Avante'),
     
   ];
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return  Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        /*Row(
-          children: [
-            const Icon(Icons.sports_soccer, size: 14, color: AppColors.primary),
-            const SizedBox(width: 6),
-            Text(
-              'POSIÇÃO DE DESTAQUE',
-              style: Theme.of(context).textTheme.labelMedium,
-            ),
-          ],
-        ),*/
         
         Obx(
           () => SingleChildScrollView(
@@ -45,8 +42,8 @@ class PositionSelector extends StatelessWidget {
                   _PositionOption(
                     code: positions[i].$1,
                     name: positions[i].$2,
-                    selected: controller.selectedPosition.value == positions[i].$1,
-                    onTap: () => controller.selectPosition(positions[i].$1),
+                    selected: controller.selectedPositions.contains(positions[i].$1),
+                    onTap: () => controller.togglePosition(positions[i].$1),
                   ),
                   if (i < positions.length - 1) const SizedBox(width: 6),
                 ],

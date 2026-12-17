@@ -6,17 +6,16 @@ class UserModel {
   final String name;
   final String userName;
   final String email;
-  final String position;
+  
   final String password;
-  final String dominantFoot;
+ 
   UserModel({
     required this.id,
     required this.name,
     required this.userName,
     required this.email,
-    required this.position,
     required this.password,
-    required this.dominantFoot,
+
   });
 
   Map<String, dynamic> toMap() {
@@ -25,9 +24,7 @@ class UserModel {
       'name': name,
       'userName': userName,
       'email': email,
-      'position': position,
       'password': password,
-      'dominantFoot': dominantFoot,
     };
   }
 
@@ -37,9 +34,7 @@ class UserModel {
       name: (map['name'] ?? '') as String,
       userName: (map['userName'] ?? '') as String,
       email: (map['email'] ?? '') as String,
-      position: (map['position'] ?? '') as String,
       password: (map['password'] ?? '') as String,
-      dominantFoot: (map['dominantFoot'] ?? '') as String,
     );
   }
 
