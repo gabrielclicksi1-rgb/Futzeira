@@ -115,6 +115,7 @@ class ClipboardPage extends GetView<ClipboardController> {
                                                         slot.positionedPlayer,
                                                     fiedWidth:
                                                         larguraDisponivel,
+                                                        indicatorPositionedColor: slot.indicatorPositionedColor ,
                                                   ),
                                                 ),
                                               ),

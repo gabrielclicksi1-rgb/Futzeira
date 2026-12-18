@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import './models/clipboard_models.dart';
 
 
@@ -9,7 +10,7 @@ class ClipboardController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    loadFormation('4-2-3-1');
+    loadFormation('4-3-3');
   }
 
   void loadFormation(String formationKey) {
@@ -31,6 +32,7 @@ class ClipboardController extends GetxController {
     activeSlots.assignAll([
       for (int i = 0; i < baseSlots.length; i++)
         ActivePlayerSlot(
+          indicatorPositionedColor: baseSlots[i].color,
           positionedPlayer: baseSlots[i].role,
           name: mockPlayers[i % mockPlayers.length].$1,
           number: mockPlayers[i % mockPlayers.length].$2,
@@ -56,12 +58,15 @@ class ClipboardController extends GetxController {
   final nextNy = (current.ny + (deltaY / fieldHeight)).clamp(0.03, 0.98).toDouble();
 
 
-  final newPosition = getPositionByCoordinates(nextNx, nextNy);
 
+
+  final newPosition = getPositionByCoordinates(nextNx, nextNy);
+  final newPositonColor = getColorPositionByCoordinates(newPosition);
   activeSlots[index] = current.copyWith(
     nx: nextNx,
     ny: nextNy,
     positionedPlayer: newPosition,
+    indicatorPositionedColor: newPositonColor,
     );
 }
 
@@ -107,6 +112,45 @@ void clearSelection() {
   selectedPlayerIndex.value = -1;
 }
 
+Color getColorPositionByCoordinates( String positionedPlayer){
 
+if (positionedPlayer == "GOL") {
+    return Colors.cyanAccent;
+  }
+
+
+   if (positionedPlayer == "ZAG") {
+    return Colors.deepOrangeAccent;
+  }
+
+  if (positionedPlayer == "LE" || positionedPlayer == "LD") {
+    return Colors.amber;
+  }
+
+
+  if (positionedPlayer == "VOL" || positionedPlayer == "MEI") {
+    return Colors.limeAccent;
+  }
+
+
+  if (positionedPlayer == "PD" || positionedPlayer == "PE") {
+    return Colors.cyan;
+  }
+
+
+  if (positionedPlayer == "MD" || positionedPlayer == "ME" ) {
+    return Colors.yellowAccent;
+  }
+
+
+  if (positionedPlayer == "ATA" || positionedPlayer == "CA" || positionedPlayer == "SA") {
+    return Colors.red;
+  }  
+
+
+ return Colors.cyanAccent;
+
+
+}
 
 }

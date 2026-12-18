@@ -8,6 +8,7 @@ class PlayerWidget extends StatelessWidget {
   final String positionedPlayer;
   final double fiedWidth;
   final List<String> playerPositions;
+  final Color indicatorPositionedColor;
 
   const PlayerWidget({
     super.key,
@@ -16,6 +17,7 @@ class PlayerWidget extends StatelessWidget {
     required this.positionedPlayer,
     required this.fiedWidth,
     required this.playerPositions,
+    required this.indicatorPositionedColor,
   });
 
   @override
@@ -60,7 +62,7 @@ class PlayerWidget extends StatelessWidget {
                   child: Center(
                     child: Text(
                       positionedPlayer,
-                      style: TextStyle(color: Colors.cyanAccent, fontSize: fontSizePosition, fontWeight: FontWeight.bold ),
+                      style: TextStyle(color:indicatorPositionedColor, fontSize: fontSizePosition, fontWeight: FontWeight.bold ),
                     ),
                   ),
                 ),
