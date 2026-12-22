@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 
+import 'package:futzera_app/app/core/ui/widget/container_defaut.dart';
+import 'package:futzera_app/app/modules/clipboard/models/clipboard_models.dart';
 import 'package:futzera_app/app/modules/clipboard/modules/player_widget.dart';
 import 'package:futzera_app/app/modules/clipboard/modules/soccer_field.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:futzera_app/app/core/ui/app_colors.dart';
 import 'package:futzera_app/app/core/ui/app_spacing.dart';
 import 'package:get/get.dart';
@@ -19,6 +21,10 @@ class ClipboardPage extends GetView<ClipboardController> {
       body: SafeArea(
         child: Stack(
           children: [
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: FormationSelector(controller: controller),
+            ),
             LayoutBuilder(
               builder: (context, constraints) {
                 final double horizontalPadding = AppSpacing.pageMargin * 2;
@@ -149,6 +155,66 @@ class ClipboardPage extends GetView<ClipboardController> {
           ],
         ),
       ),
+    );
+  }
+}
+
+
+
+class FormationSelector extends StatefulWidget {
+ final ClipboardController controller;
+
+   const  FormationSelector({ required this.controller, super.key});
+
+  @override
+  State<FormationSelector> createState() => _FormationSelectorState();
+}
+
+class _FormationSelectorState extends State<FormationSelector> {
+    late String? _formationSelect;  
+
+
+     @override
+  void initState() {
+    super.initState();
+    _formationSelect = '4-4-2';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final List<String> opcoes = TacticalFormations.formations.keys.toList();
+    return ContainerDefaut(
+      child: Column(
+          children: [
+            // 3. O seletor em si
+            DropdownButtonFormField<String>(
+              decoration: const InputDecoration(
+                labelText: 'Formação',
+                border: OutlineInputBorder(),
+              ),
+              initialValue:  _formationSelect,
+              hint: const Text('Selecione uma opção'),
+              // Transforma a lista de Strings em itens do menu
+              items: opcoes.map((chave) {
+                return DropdownMenuItem<String>(
+                  value:chave,
+                  child: Text(chave),
+                );
+              }).toList(),
+              // Atualiza a tela quando o usuário escolhe uma opção
+              onChanged: (String? newFormation) {
+                if(newFormation == null) return;
+                setState(() {
+                  _formationSelect = newFormation;
+                });
+                widget.controller.loadFormation(newFormation);
+      
+              },
+            ),
+            const SizedBox(height: 20),
+
+          ],
+        ), 
     );
   }
 }

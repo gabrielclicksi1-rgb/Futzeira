@@ -1024,7 +1024,6 @@ class _EquipmentSection extends StatelessWidget {
               TextButton(
                 onPressed: () {
                   Get.find<AuthServices>().logout();
-                  Get.toNamed('/auth/login');
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text('Personalização em desenvolvimento.'),

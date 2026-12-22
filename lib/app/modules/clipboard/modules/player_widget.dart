@@ -8,7 +8,7 @@ class PlayerWidget extends StatelessWidget {
   final String positionedPlayer;
   final double fiedWidth;
   final List<String> playerPositions;
-  final Color indicatorPositionedColor;
+  final Color? indicatorPositionedColor;
 
   const PlayerWidget({
     super.key,
@@ -43,7 +43,7 @@ class PlayerWidget extends StatelessWidget {
                 ),
                 child: CircleAvatar(
                   radius: fiedWidth * 0.050,
-                  backgroundImage: NetworkImage('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwjK5A1FfvsuON0qiuZ9S0xaFb2LnwSEvd6nq-uKsx4exfgzCozwbC0uI&s=10',),
+                 // backgroundImage: NetworkImage('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwjK5A1FfvsuON0qiuZ9S0xaFb2LnwSEvd6nq-uKsx4exfgzCozwbC0uI&s=10',),
                   
                 ),
               ),
