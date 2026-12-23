@@ -25,6 +25,7 @@ class ClipboardPage extends GetView<ClipboardController> {
               padding: const EdgeInsets.all(8.0),
               child: FormationSelector(controller: controller),
             ),
+
             LayoutBuilder(
               builder: (context, constraints) {
                 final double horizontalPadding = AppSpacing.pageMargin * 2;
@@ -73,7 +74,19 @@ class ClipboardPage extends GetView<ClipboardController> {
                               Positioned.fill(
                                 child: CustomPaint(painter: SoccerField()),
                               ),
-                              
+
+                              Obx(() {
+                                return Positioned.fill(
+                                  child: CustomPaint(
+                                    painter: PositionZonesPainter(
+                                      highlightedPositions: controller
+                                          .highlightedPositons
+                                          .toList(),
+                                    ),
+                                  ),
+                                );
+                              }),
+
                               // >>> AQUI ESTÁ O BLOCO INSERIDO PARA ARRASTAR <<<
                               Obx(() {
                                 return Stack(
@@ -101,6 +114,11 @@ class ClipboardPage extends GetView<ClipboardController> {
                                               child: GestureDetector(
                                                 behavior:
                                                     HitTestBehavior.opaque,
+
+                                                onPanStart: (_) {
+                                                  controller.startDragging(i);
+                                                },
+
                                                 onPanUpdate: (details) {
                                                   controller.movePlayer(
                                                     i,
@@ -110,18 +128,28 @@ class ClipboardPage extends GetView<ClipboardController> {
                                                     alturaDisponivel,
                                                   );
                                                 },
+
+                                                onPanEnd: (_) {
+                                                  controller.stopDragging();
+                                                },
+
+                                                onPanCancel:
+                                                    controller.stopDragging,
+
                                                 child: MouseRegion(
                                                   cursor:
                                                       SystemMouseCursors.grab,
                                                   child: PlayerWidget(
-                                                    playerPositions: ['LD', 'CA'],
+                                                    playerPositions:
+                                                        slot.positions,
                                                     playerName: slot.name,
                                                     playerNumber: slot.number,
                                                     positionedPlayer:
                                                         slot.positionedPlayer,
                                                     fiedWidth:
                                                         larguraDisponivel,
-                                                        indicatorPositionedColor: slot.indicatorPositionedColor ,
+                                                    indicatorPositionedColor: slot
+                                                        .indicatorPositionedColor,
                                                   ),
                                                 ),
                                               ),
@@ -143,6 +171,15 @@ class ClipboardPage extends GetView<ClipboardController> {
                 );
               },
             ),
+            Positioned(
+              left: 35,
+              top: 120,
+              child: Obx(() {
+                return FormationAutomaticIdicator(
+                  automaticFormation: controller.automaticFormation.value,
+                );
+              }),
+            ),
             // HomeHeader(
             //   topName: 'Prancheta',
             //   playerName: 'User Name',
@@ -159,22 +196,19 @@ class ClipboardPage extends GetView<ClipboardController> {
   }
 }
 
-
-
 class FormationSelector extends StatefulWidget {
- final ClipboardController controller;
+  final ClipboardController controller;
 
-   const  FormationSelector({ required this.controller, super.key});
+  const FormationSelector({required this.controller, super.key});
 
   @override
   State<FormationSelector> createState() => _FormationSelectorState();
 }
 
 class _FormationSelectorState extends State<FormationSelector> {
-    late String? _formationSelect;  
+  late String? _formationSelect;
 
-
-     @override
+  @override
   void initState() {
     super.initState();
     _formationSelect = '4-4-2';
@@ -185,36 +219,44 @@ class _FormationSelectorState extends State<FormationSelector> {
     final List<String> opcoes = TacticalFormations.formations.keys.toList();
     return ContainerDefaut(
       child: Column(
-          children: [
-            // 3. O seletor em si
-            DropdownButtonFormField<String>(
-              decoration: const InputDecoration(
-                labelText: 'Formação',
-                border: OutlineInputBorder(),
-              ),
-              initialValue:  _formationSelect,
-              hint: const Text('Selecione uma opção'),
-              // Transforma a lista de Strings em itens do menu
-              items: opcoes.map((chave) {
-                return DropdownMenuItem<String>(
-                  value:chave,
-                  child: Text(chave),
-                );
-              }).toList(),
-              // Atualiza a tela quando o usuário escolhe uma opção
-              onChanged: (String? newFormation) {
-                if(newFormation == null) return;
-                setState(() {
-                  _formationSelect = newFormation;
-                });
-                widget.controller.loadFormation(newFormation);
-      
-              },
+        children: [
+          // 3. O seletor em si
+          DropdownButtonFormField<String>(
+            decoration: const InputDecoration(
+              labelText: 'Formação',
+              border: OutlineInputBorder(),
             ),
-            const SizedBox(height: 20),
-
-          ],
-        ), 
+            initialValue: _formationSelect,
+            hint: const Text('Selecione uma opção'),
+            // Transforma a lista de Strings em itens do menu
+            items: opcoes.map((chave) {
+              return DropdownMenuItem<String>(value: chave, child: Text(chave));
+            }).toList(),
+            // Atualiza a tela quando o usuário escolhe uma opção
+            onChanged: (String? newFormation) {
+              if (newFormation == null) return;
+              setState(() {
+                _formationSelect = newFormation;
+              });
+              widget.controller.loadFormation(newFormation);
+            },
+          ),
+          const SizedBox(height: 20),
+        ],
+      ),
     );
+  }
+}
+
+class FormationAutomaticIdicator extends StatelessWidget {
+  final String automaticFormation;
+  const FormationAutomaticIdicator({
+    super.key,
+    required this.automaticFormation,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ContainerDefaut(child: Text(automaticFormation));
   }
 }

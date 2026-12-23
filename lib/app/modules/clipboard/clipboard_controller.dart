@@ -8,41 +8,103 @@ import './models/clipboard_models.dart';
 class ClipboardController extends GetxController {
   final RxList<ActivePlayerSlot> activeSlots = <ActivePlayerSlot>[].obs;
   final RxInt selectedPlayerIndex = (-1).obs;
+  final RxString automaticFormation = ''.obs;
+  final RxList<String> highlightedPositons = <String>[].obs;
   
 
   @override
   void onInit() {
     super.onInit();
     loadFormation('4-4-2');
+    automaticFormation.value = getAutomaticPosition(activeSlots);
   }
 
   void loadFormation(String formationKey) {
     final baseSlots = TacticalFormations.formations[formationKey] ?? [];
-    const mockPlayers = [
-      ('Marcos', 'GOL'),
-      ('Thiago','ZAG'),
-      ('Felipe', 'ZAG'),
-      ('Rodrigo','LE'),
-      ('Enzo','PD'),
-      ('Lucas','SA'),
-      ('Gabriel','MEI'),
-      ('Pedro','CA'),
-      ('Rafael','PE'),
-      ('Bruno','VOL'),
-      ('Caio','MC'),
-    ];
+  final mockPlayers = [
+  TeamPlayer(
+    userId: '1',
+    name: 'Marcos',
+    number: '1',
+    positions: ['GOL'],
+  ),
+  TeamPlayer(
+    userId: '2',
+    name: 'Robert',
+    number: '2',
+    positions: ['LD'],
+  ),
+  TeamPlayer(
+    userId: '3',
+    name: 'Felipe',
+    number: '3',
+    positions: ['ZAG'],
+  ),
+  TeamPlayer(
+    userId: '4',
+    name: 'Rodrigo',
+    number: '4',
+    positions: ['ZAG'],
+  ),
+  TeamPlayer(
+    userId: '5',
+    name: 'Gabriel',
+    number: '5',
+    positions: ['VOL', 'MEI', 'SA','MC'],
+  ),
+  TeamPlayer(
+    userId: '6',
+    name: 'Yuri',
+    number: '6',
+    positions: ['LE'],
+  ),
+  TeamPlayer(
+    userId: '7',
+    name: 'Antônio',
+    number: '7',
+    positions: ['PD', 'CA', 'SA'],
+  ),
+  TeamPlayer(
+    userId: '8',
+    name: 'Thiago',
+    number: '8',
+    positions: ['VOL', 'ME', 'MC', 'MD'],
+  ),
+  TeamPlayer(
+    userId: '9',
+    name: 'Medina',
+    number: '9',
+    positions: ['CA', 'SA'],
+  ),
+  TeamPlayer(
+    userId: '10',
+    name: 'Enzo',
+    number: '10',
+    positions: ['VOL', 'MC'],
+  ),
+  TeamPlayer(
+    userId: '11',
+    name: 'thaun',
+    number: '11',
+    positions: ['PE'],
+  ),
+];
 
     activeSlots.assignAll([
       for (int i = 0; i < baseSlots.length; i++)
         ActivePlayerSlot(
+          positions: mockPlayers[i % mockPlayers.length].positions,
         indicatorPositionedColor: getColorPositionByCoordinates(getPositionByCoordinates(baseSlots[i].nx, baseSlots[i].ny)),
           positionedPlayer:getPositionByCoordinates(baseSlots[i].nx, baseSlots[i].ny),
-          name: mockPlayers[i % mockPlayers.length].$1,
+          name: mockPlayers[i % mockPlayers.length].name,
           number: (i + 1).toString(),
+          userId: mockPlayers[i % mockPlayers.length].userId,
           nx: baseSlots[i].nx,
           ny: baseSlots[i].ny,
         ),
     ]);
+
+    automaticFormation.value = getAutomaticPosition(activeSlots);
   }
 
   void movePlayer(
@@ -72,7 +134,7 @@ class ClipboardController extends GetxController {
     indicatorPositionedColor: newPositonColor,
   
     );
-
+   automaticFormation.value = getAutomaticPosition(activeSlots);
 }
 
 
@@ -93,7 +155,7 @@ String getPositionByCoordinates(double nx, double ny) {
 
   // Região do meio-campo.
   if (ny >= 0.33) {
-    if (nx < 0.20) return 'ME';
+    if (nx < 0.18) return 'ME';
     if (nx > 0.85) return 'MD';
 
     return ny >= 0.50 ? 'VOL' : 'MC';
@@ -174,4 +236,81 @@ if (positionedPlayer == "GOL") {
 
 }
 
+String getAutomaticPosition (RxList<ActivePlayerSlot> activeSlots){
+  int lineDefense = 0;
+  int lineEntryDefenseMiddle = 0;
+  int lineMiddle = 0;
+  int lineEntryMiddleAtack = 0;
+  int lineAtack = 0;
+ for ( var player  in  activeSlots ) {
+  
+ if(player.positionedPlayer == 'ZAG'|| player.positionedPlayer == 'LE' ||  player.positionedPlayer == 'LD')
+  {
+     lineDefense++;
+  }
+
+  if(player.positionedPlayer == 'MC'|| player.positionedPlayer == 'MD'|| player.positionedPlayer == 'ME')
+  {
+     lineMiddle++;
+  }
+
+   if(player.positionedPlayer == 'PE'|| player.positionedPlayer == 'PD'|| player.positionedPlayer == 'SA' || player.positionedPlayer == 'CA')
+  {
+     lineAtack++;
+  }
+
+    if( player.positionedPlayer == 'VOL' ){
+    
+       lineEntryDefenseMiddle++;
+
+    }
+
+    if( player.positionedPlayer == 'MEI' ){
+       lineEntryMiddleAtack++;
+
+    }
+
+  }
+
+  if( lineMiddle == 2 || (lineMiddle == 2 && lineEntryMiddleAtack == 0) || lineEntryDefenseMiddle == 0 || lineMiddle == 0 || (lineEntryDefenseMiddle == 1 && lineMiddle == 3)  || (lineMiddle == 1 && (lineEntryMiddleAtack == 1 ||  lineEntryMiddleAtack == 0 )) ){
+    
+     return '$lineDefense - ${lineMiddle + lineEntryDefenseMiddle + lineEntryMiddleAtack } - $lineAtack';
+   } 
+   
+   else if( lineEntryMiddleAtack == 0 && lineAtack == 0){
+    return '$lineDefense - ${lineMiddle + lineEntryDefenseMiddle}';
+   }
+
+    else if(lineAtack == 0 && lineEntryMiddleAtack > 0){
+    return '$lineDefense - ${lineMiddle + lineEntryDefenseMiddle} - $lineEntryMiddleAtack';
+   }
+
+   else{
+    return '$lineDefense - $lineEntryDefenseMiddle - ${lineMiddle + lineEntryMiddleAtack} - $lineAtack';
+   }
+
+   
+  
 }
+
+void startDragging(int index){
+  if(index < 0 || index >= activeSlots.length ) return;
+
+  selectedPlayerIndex.value = index;
+
+
+  highlightedPositons.assignAll(
+    activeSlots[index].positions,
+  );
+}
+
+
+void stopDragging(){
+
+  selectedPlayerIndex.value = -1;
+  highlightedPositons.clear();
+}
+
+
+}
+

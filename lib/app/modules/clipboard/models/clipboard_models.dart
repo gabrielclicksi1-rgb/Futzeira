@@ -34,6 +34,7 @@ class FormationSlot {
 
 // Representa um jogador ocupando uma posição.
 class ActivePlayerSlot {
+  final List<String> positions;
   final Color? indicatorPositionedColor;
   final String positionedPlayer;
   final String name;
@@ -43,6 +44,7 @@ class ActivePlayerSlot {
   final double ny;
 
   const ActivePlayerSlot({
+    required this.positions,
     this.indicatorPositionedColor,
     required this.positionedPlayer,
     required this.name,
@@ -59,14 +61,17 @@ class ActivePlayerSlot {
     String? number,
     String? positionedPlayer,
     Color? indicatorPositionedColor,
+     List<String>? positions,
+     String? userId,
   }) {
     return ActivePlayerSlot(
+       positions: positions ?? this.positions,
       indicatorPositionedColor:
-          indicatorPositionedColor ?? this.indicatorPositionedColor,
+      indicatorPositionedColor ?? this.indicatorPositionedColor,
       positionedPlayer: positionedPlayer ?? this.positionedPlayer,
       name: name ?? this.name,
       number: number ?? this.number,
-      //userId: userId ?? this.userId,
+      userId: userId ?? this.userId,
       nx: nx ?? this.nx,
       ny: ny ?? this.ny,
     );
